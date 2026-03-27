@@ -1,0 +1,444 @@
+<!-- templates/student/risk_analysis.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2><i class="bi bi-graph-up"></i> Risk Analysis</h2>
+                    <p class="text-muted">Understanding your academic risk factors</p>
+                </div>
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Risk Summary Card -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card {% if student_dict.get('risk_level') == 'High' %}border-danger{% elif student_dict.get('risk_level') == 'Medium' %}border-warning{% else %}border-success{% endif %}">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center">
+                            <div class="display-1">
+                                <i class="bi bi-shield-shaded 
+                                    {% if student_dict.get('risk_level') == 'Low' %}text-success
+                                    {% elif student_dict.get('risk_level') == 'Medium' %}text-warning
+                                    {% elif student_dict.get('risk_level') == 'High' %}text-danger
+                                    {% endif %}">
+                                </i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Risk Level: 
+                                <span class="badge {% if student_dict.get('risk_level') == 'High' %}bg-danger{% elif student_dict.get('risk_level') == 'Medium' %}bg-warning{% else %}bg-success{% endif %}">
+                                    {{ student_dict.get('risk_level', 'Unknown') }}
+                                </span>
+                            </h3>
+                            <h4 class="mb-3">Risk Score: {{ "%.1f"|format(student_dict.get('risk_score', 0)|float) }}%</h4>
+                            
+                            {% if rank_info %}
+                            <p><i class="bi bi-trophy text-warning"></i> Class Rank: #{{ rank_info.rank }} of {{ rank_info.total }} (Top {{ "%.1f"|format(rank_info.percentile) }}%)</p>
+                            {% endif %}
+                            
+                            {% if trends and trends.get('risk') %}
+                            <p>
+                                <i class="bi bi-arrow-{% if trends.risk.trend == 'increasing' %}up text-danger{% elif trends.risk.trend == 'decreasing' %}down text-success{% else %}right text-secondary{% endif %}"></i>
+                                Trend: {{ trends.risk.trend|capitalize }} 
+                                (Change: {{ "%.1f"|format(trends.risk.risk_change) }}%)
+                            </p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3">
+                            {% if student_dict.get('risk_level') == 'High' %}
+                            <div class="alert alert-danger">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <strong>Immediate Attention Required!</strong>
+                                <p class="mb-0 mt-2">Please schedule a meeting with your teacher.</p>
+                            </div>
+                            {% elif student_dict.get('risk_level') == 'Medium' %}
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <strong>Moderate Risk Detected</strong>
+                                <p class="mb-0 mt-2">Focus on improving weak areas.</p>
+                            </div>
+                            {% else %}
+                            <div class="alert alert-success">
+                                <i class="bi bi-check-circle"></i>
+                                <strong>Low Risk - Good Standing</strong>
+                                <p class="mb-0 mt-2">Keep up the good work!</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Trend Chart -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Risk Score Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="riskTrendChart" style="height: 300px;"></canvas>
+                    {% if not risk_history %}
+                    <p class="text-muted text-center mt-3">No risk history available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Factors and Recommendations -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Risk Factors</h5>
+                </div>
+                <div class="card-body">
+                    {% if risk_factors %}
+                    <div class="list-group">
+                        {% for factor in risk_factors %}
+                        <div class="list-group-item list-group-item-{% if factor.impact == 'High' %}danger{% elif factor.impact == 'Medium' %}warning{% else %}info{% endif %}">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ factor.factor }}</h6>
+                                    <small class="text-muted">{{ factor.suggestion }}</small>
+                                </div>
+                                <span class="badge {% if factor.impact == 'High' %}bg-danger{% elif factor.impact == 'Medium' %}bg-warning{% else %}bg-info{% endif %}">
+                                    {{ factor.impact }} Impact
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success text-center mb-0">
+                        <i class="bi bi-check-circle"></i> No major risk factors detected!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Personalized Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% if student_dict.get('attendance_percentage') and student_dict.attendance_percentage|float < 75 %}
+                        <li class="list-group-item list-group-item-warning">
+                            <i class="bi bi-calendar-x text-danger"></i>
+                            <strong>Improve Attendance:</strong> Your attendance is {{ "%.1f"|format(student_dict.attendance_percentage|float) }}%. Aim for at least 75%.
+                        </li>
+                        {% endif %}
+                        
+                        {% if student_dict.get('cgpa') and student_dict.cgpa|float < 6.0 %}
+                        <li class="list-group-item list-group-item-warning">
+                            <i class="bi bi-book text-danger"></i>
+                            <strong>Academic Focus:</strong> Your CGPA is {{ "%.2f"|format(student_dict.cgpa|float) }}. Focus on improving core subjects.
+                        </li>
+                        {% endif %}
+                        
+                        {% if student_dict.get('study_hours_per_day') and student_dict.study_hours_per_day|float < 3 %}
+                        <li class="list-group-item list-group-item-info">
+                            <i class="bi bi-clock text-warning"></i>
+                            <strong>Increase Study Hours:</strong> Current: {{ "%.1f"|format(student_dict.study_hours_per_day|float) }} hrs/day. Recommended: 4-5 hrs.
+                        </li>
+                        {% endif %}
+                        
+                        {% if weak_subjects %}
+                        <li class="list-group-item list-group-item-info">
+                            <i class="bi bi-exclamation-circle text-warning"></i>
+                            <strong>Weak Subjects:</strong>
+                            <ul class="mt-2">
+                                {% for subject in weak_subjects[:3] %}
+                                <li>{{ subject[0] }} (Avg: {{ "%.1f"|format(subject[1]|float) }}%)</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        {% endif %}
+                        
+                        {% if student_dict.get('backlogs') and student_dict.backlogs|int > 0 %}
+                        <li class="list-group-item list-group-item-danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <strong>Clear Backlogs:</strong> You have {{ student_dict.backlogs }} backlog(s) to clear.
+                        </li>
+                        {% endif %}
+                        
+                        {% if student_dict.get('stress_level') == 'High' %}
+                        <li class="list-group-item list-group-item-warning">
+                            <i class="bi bi-emoji-frown text-danger"></i>
+                            <strong>Stress Management:</strong> Consider counseling sessions or stress relief activities.
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="display-4">{{ quiz_stats[1] if quiz_stats and quiz_stats[1] else 0 }}</h1>
+                    <p class="text-muted">Total Quizzes Taken</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="display-4">{{ "%.1f"|format(quiz_stats[0]|float if quiz_stats and quiz_stats[0] else 0) }}%</h1>
+                    <p class="text-muted">Average Quiz Score</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="display-4">{{ student_dict.get('study_hours_per_day', 0) }}</h1>
+                    <p class="text-muted">Study Hours/Day</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts and Escalations -->
+    {% if alerts or escalations %}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="bi bi-bell"></i> Active Alerts</h5>
+                </div>
+                <div class="card-body">
+                    {% if alerts %}
+                    {% for alert in alerts %}
+                    <div class="alert alert-{% if alert.severity == 'High' %}danger{% elif alert.severity == 'Medium' %}warning{% else %}info{% endif %}">
+                        <strong>{{ alert.type }}:</strong> {{ alert.message }}
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    {% if escalations %}
+                    {% for escalation in escalations %}
+                    <div class="alert alert-danger">
+                        <strong>⚠️ {{ escalation[2] }}:</strong> Action required: {{ escalation[3] }}
+                        <br>
+                        <small>Priority: {{ escalation[4] }}</small>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Learning Pattern -->
+    {% if pattern %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-puzzle"></i> Your Learning Pattern</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ pattern }}</p>
+                    
+                    {% if trends and trends.get('quiz') %}
+                    <div class="mt-3">
+                        <h6>Performance Trend: 
+                            <span class="badge {% if trends.quiz.trend == 'improving' %}bg-success{% elif trends.quiz.trend == 'declining' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                {{ trends.quiz.trend|capitalize }}
+                            </span>
+                        </h6>
+                        {% if trends.quiz.volatility %}
+                        <p class="text-muted">Consistency: {{ "Low" if trends.quiz.volatility > 15 else "Medium" if trends.quiz.volatility > 8 else "High" }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Risk Trend Chart
+{% if risk_history %}
+const riskCtx = document.getElementById('riskTrendChart').getContext('2d');
+new Chart(riskCtx, {
+    type: 'line',
+    data: {
+        labels: [{% for risk in risk_history %}'{{ risk[1][:10] if risk[1] else "N/A" }}',{% endfor %}],
+        datasets: [{
+            label: 'Risk Score',
+            data: [{% for risk in risk_history %}{{ risk[0]|float if risk[0] else 0 }},{% endfor %}],
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Risk Score (%)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return `Risk Score: ${context.raw.toFixed(1)}%`;
+                    }
+                }
+            }
+        }
+    }
+});
+{% endif %}
+
+// Add animation for risk factors
+document.addEventListener('DOMContentLoaded', function() {
+    const riskFactors = document.querySelectorAll('.list-group-item');
+    riskFactors.forEach((item, index) => {
+        item.style.animation = `slideIn 0.5s ease forwards ${index * 0.1}s`;
+        item.style.opacity = '0';
+    });
+});
+
+// Slide in animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+<style>
+.risk-low {
+    color: #28a745;
+}
+
+.risk-medium {
+    color: #ffc107;
+}
+
+.risk-high {
+    color: #dc3545;
+}
+
+.card {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    font-weight: 600;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 15px;
+}
+
+.list-group-item:first-child {
+    border-top: none;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.display-1 {
+    font-size: 4rem;
+}
+
+@media (max-width: 768px) {
+    .display-1 {
+        font-size: 3rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Risk level badges */
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.badge.bg-danger {
+    animation: pulse 2s infinite;
+}
+
+/* Progress indicators */
+.progress {
+    height: 10px;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    transition: width 1s ease;
+}
+</style>
+{% endblock %}

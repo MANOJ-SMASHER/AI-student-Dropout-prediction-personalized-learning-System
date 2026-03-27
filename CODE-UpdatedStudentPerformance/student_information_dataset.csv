@@ -1,0 +1,201 @@
+student_id,name,age,gender,category,admission_type,hometown,department,semester,attendance_percentage,cgpa,internal_marks,backlogs,previous_academic_score,family_income,parent_education,scholarship_status,part_time_job,internet_access,study_hours_per_day,extracurricular_participation,library_usage,class_participation,counseling_sessions,stress_level,motivation_level,peer_support,mental_health_support
+1,Student_1,18,Male,SC,Regular,City_35,EEE,5,96.91,8.0,75.78,3,79.25,270731.53,Undergraduate,No,Yes,Good,2.33,No,Rare,Active,5,Low,High,Strong,No
+2,Student_2,23,Other,Other,Regular,City_16,Civil,8,79.64,8.55,89.32,0,66.49,116126.62,Undergraduate,Yes,No,Poor,4.24,Yes,Frequent,Low,7,Medium,Medium,Moderate,Yes
+3,Student_3,21,Female,Other,Management,City_24,ECE,5,82.95,5.15,88.57,4,97.08,785895.39,Undergraduate,No,Yes,Average,3.81,Yes,Rare,Low,2,Low,Medium,Moderate,Yes
+4,Student_4,23,Male,General,Scholarship,City_31,IT,3,71.73,8.9,74.37,5,89.9,243237.25,Diploma,Yes,No,Poor,4.13,Yes,Occasional,Moderate,8,High,Low,Strong,Yes
+5,Student_5,20,Female,SC,Regular,City_34,ECE,1,92.15,7.82,60.75,3,53.32,495233.77,High School,No,No,Good,4.85,Yes,Occasional,Active,4,Low,Low,Moderate,Yes
+6,Student_6,24,Male,OBC,Scholarship,City_18,ECE,8,57.34,7.23,95.82,3,87.24,932146.28,High School,No,No,Average,3.36,Yes,Rare,Active,9,High,Low,Strong,Yes
+7,Student_7,17,Other,Other,Management,City_25,ECE,5,98.52,5.55,70.1,4,88.53,275060.29,Undergraduate,No,No,Good,4.59,No,Rare,Active,8,Low,Medium,Weak,Yes
+8,Student_8,22,Other,Other,Management,City_46,IT,3,55.79,8.04,96.39,5,53.17,571015.01,Undergraduate,No,No,Poor,1.58,Yes,Frequent,Moderate,6,High,Low,Strong,Yes
+9,Student_9,22,Female,SC,Scholarship,City_37,IT,2,92.46,9.77,94.86,0,56.43,466819.89,Postgraduate,Yes,No,Poor,5.19,Yes,Frequent,Moderate,8,Low,Low,Strong,No
+10,Student_10,23,Female,OBC,Regular,City_22,ECE,4,91.39,7.51,83.18,1,92.47,958720.04,PhD,Yes,Yes,Good,6.39,No,Rare,Active,5,Low,Low,Moderate,No
+11,Student_11,22,Other,Other,Scholarship,City_46,Mechanical,7,80.41,5.12,90.95,4,75.15,748567.47,Undergraduate,No,No,Average,2.24,Yes,Frequent,Low,6,High,Low,Moderate,Yes
+12,Student_12,17,Male,General,Scholarship,City_18,ECE,5,60.03,7.3,44.47,1,98.9,453044.59,Diploma,Yes,No,Poor,4.71,No,Rare,Active,8,Low,Low,Moderate,Yes
+13,Student_13,20,Other,Other,Regular,City_47,EEE,4,95.02,8.24,69.98,2,78.81,704869.82,Diploma,Yes,No,Average,1.51,Yes,Frequent,Moderate,8,High,High,Weak,Yes
+14,Student_14,25,Male,ST,Scholarship,City_16,Civil,5,53.48,5.28,90.84,4,62.33,249089.28,High School,No,No,Good,1.29,Yes,Frequent,Active,6,Low,Medium,Moderate,No
+15,Student_15,19,Male,SC,Management,City_8,Civil,6,57.66,6.82,58.99,1,85.57,658647.98,Postgraduate,Yes,No,Good,4.68,Yes,Rare,Moderate,6,Medium,Low,Strong,No
+16,Student_16,20,Male,SC,Management,City_34,Mechanical,4,56.85,9.92,92.91,3,99.68,469243.91,Diploma,Yes,Yes,Average,3.05,No,Rare,Low,10,Low,Medium,Strong,No
+17,Student_17,21,Female,ST,Management,City_9,EEE,4,57.61,5.18,50.42,0,94.77,957350.5,Undergraduate,No,Yes,Good,5.58,Yes,Occasional,Low,0,Medium,Low,Moderate,Yes
+18,Student_18,23,Female,OBC,Regular,City_5,Civil,5,59.39,9.83,87.01,3,52.38,743359.62,High School,No,No,Average,3.24,Yes,Rare,Active,4,High,Low,Strong,Yes
+19,Student_19,17,Other,SC,Management,City_15,Mechanical,6,81.7,8.23,62.71,2,95.97,293581.83,Undergraduate,No,No,Average,1.78,No,Frequent,Low,1,Low,Medium,Moderate,No
+20,Student_20,25,Male,ST,Regular,City_28,Civil,3,77.24,8.14,48.39,3,74.7,755550.93,Diploma,No,Yes,Good,3.12,No,Occasional,Active,4,Low,High,Weak,No
+21,Student_21,24,Other,SC,Management,City_44,Mechanical,6,57.15,6.32,94.94,0,50.65,884407.57,High School,No,Yes,Poor,3.7,Yes,Rare,Low,10,High,Low,Weak,No
+22,Student_22,20,Female,ST,Regular,City_27,IT,2,61.82,5.96,96.57,2,90.5,205711.69,PhD,No,No,Poor,6.13,Yes,Frequent,Moderate,5,Medium,Medium,Weak,Yes
+23,Student_23,19,Male,General,Regular,City_36,CSE,7,98.69,8.44,92.79,0,52.63,454757.6,PhD,No,Yes,Average,3.47,Yes,Rare,Active,7,Medium,High,Weak,No
+24,Student_24,25,Male,Other,Regular,City_12,IT,2,89.27,7.62,95.24,2,99.06,210648.46,Postgraduate,No,No,Poor,1.53,No,Occasional,Low,3,Low,High,Weak,Yes
+25,Student_25,20,Male,SC,Management,City_11,Mechanical,5,94.61,9.88,57.88,2,73.62,844106.95,High School,No,Yes,Poor,4.45,Yes,Rare,Moderate,6,Medium,High,Strong,No
+26,Student_26,22,Female,OBC,Scholarship,City_49,ECE,3,78.96,5.22,98.3,4,96.37,551347.42,Diploma,Yes,No,Good,7.13,No,Rare,Low,10,Low,Medium,Weak,No
+27,Student_27,25,Male,General,Regular,City_30,EEE,3,71.21,5.7,73.7,3,97.38,327240.18,High School,Yes,Yes,Good,2.83,No,Frequent,Active,6,Medium,Low,Weak,No
+28,Student_28,23,Female,ST,Management,City_26,ECE,8,56.58,5.17,88.72,5,66.35,646265.26,High School,No,Yes,Average,3.34,Yes,Occasional,Low,2,Low,Low,Strong,No
+29,Student_29,21,Female,SC,Regular,City_32,CSE,4,76.94,8.16,41.54,3,79.37,594579.85,Diploma,No,Yes,Good,3.74,Yes,Frequent,Active,7,High,Low,Weak,No
+30,Student_30,19,Female,General,Scholarship,City_40,ECE,3,60.94,5.11,58.63,1,80.96,687014.61,PhD,No,No,Good,6.49,No,Frequent,Active,9,High,High,Strong,Yes
+31,Student_31,20,Other,ST,Management,City_27,EEE,4,91.33,4.48,92.8,0,97.55,569327.34,High School,Yes,Yes,Average,1.19,No,Rare,Low,10,Low,Low,Moderate,Yes
+32,Student_32,20,Male,OBC,Scholarship,City_41,ECE,2,71.54,5.62,90.63,0,58.92,465988.78,Diploma,No,No,Good,4.76,No,Occasional,Moderate,4,Medium,Low,Moderate,Yes
+33,Student_33,21,Female,Other,Scholarship,City_50,ECE,7,93.39,5.81,95.95,0,56.58,474187.37,Diploma,Yes,Yes,Average,1.01,Yes,Occasional,Moderate,5,High,Low,Moderate,Yes
+34,Student_34,20,Male,SC,Regular,City_9,CSE,6,59.23,5.8,69.57,2,94.23,377830.02,PhD,No,No,Average,3.9,No,Rare,Moderate,2,High,Low,Strong,Yes
+35,Student_35,21,Other,Other,Regular,City_16,ECE,2,57.54,7.94,84.75,4,73.34,910640.97,Postgraduate,No,No,Good,4.82,No,Rare,Active,8,High,High,Moderate,No
+36,Student_36,24,Female,Other,Scholarship,City_30,EEE,5,95.44,4.66,43.89,3,77.71,436399.79,High School,No,Yes,Good,5.57,No,Rare,Active,9,High,High,Moderate,No
+37,Student_37,23,Female,General,Scholarship,City_42,Mechanical,8,60.92,8.67,41.79,3,61.6,425976.31,Postgraduate,No,No,Good,3.62,Yes,Frequent,Moderate,10,Medium,Medium,Weak,No
+38,Student_38,20,Male,Other,Scholarship,City_16,EEE,5,91.2,7.99,76.11,3,62.36,681652.25,Undergraduate,Yes,Yes,Poor,6.93,Yes,Occasional,Low,3,High,High,Weak,Yes
+39,Student_39,19,Female,ST,Regular,City_30,Mechanical,7,97.57,9.61,85.79,4,64.76,774786.29,Postgraduate,No,No,Good,4.01,No,Occasional,Active,10,Low,Low,Weak,No
+40,Student_40,17,Female,ST,Scholarship,City_27,ECE,3,76.31,4.09,63.0,2,73.75,335264.02,High School,Yes,No,Average,6.88,Yes,Frequent,Active,1,High,Low,Weak,Yes
+41,Student_41,17,Male,Other,Scholarship,City_24,CSE,5,78.76,7.29,61.12,0,93.87,285702.69,Postgraduate,No,Yes,Good,1.69,Yes,Rare,Active,9,Low,Medium,Strong,Yes
+42,Student_42,23,Female,OBC,Scholarship,City_31,CSE,5,93.25,5.09,70.91,1,79.81,542538.2,Undergraduate,No,No,Poor,1.63,Yes,Frequent,Moderate,7,Medium,Medium,Weak,No
+43,Student_43,24,Male,SC,Scholarship,City_35,EEE,3,84.1,6.53,81.22,3,84.95,964809.16,Diploma,No,No,Poor,5.26,Yes,Rare,Low,6,Medium,Medium,Strong,No
+44,Student_44,22,Female,Other,Scholarship,City_15,Mechanical,4,82.78,7.62,60.12,3,84.65,778738.24,Diploma,No,No,Average,3.15,Yes,Occasional,Low,5,Medium,Low,Weak,Yes
+45,Student_45,24,Male,Other,Scholarship,City_33,EEE,4,68.81,5.88,56.11,5,69.22,454603.79,PhD,No,Yes,Poor,5.47,No,Rare,Low,8,Low,Low,Weak,Yes
+46,Student_46,18,Female,General,Scholarship,City_31,IT,3,89.04,5.76,51.8,1,62.44,136943.34,Undergraduate,Yes,Yes,Poor,6.1,No,Occasional,Moderate,8,High,Low,Strong,No
+47,Student_47,20,Female,SC,Regular,City_14,IT,8,75.99,9.13,43.48,4,55.47,924640.15,PhD,No,Yes,Poor,4.76,Yes,Rare,Low,3,Low,Low,Strong,Yes
+48,Student_48,21,Female,Other,Management,City_1,IT,7,60.61,6.7,74.04,0,88.59,229509.22,Diploma,No,Yes,Average,3.67,No,Occasional,Active,4,High,High,Strong,No
+49,Student_49,25,Female,SC,Regular,City_5,EEE,3,98.52,6.93,47.7,4,90.93,741195.12,Diploma,No,Yes,Average,1.12,Yes,Frequent,Moderate,8,High,Low,Moderate,Yes
+50,Student_50,24,Female,OBC,Management,City_28,IT,1,76.7,4.5,77.4,1,84.3,640810.95,Postgraduate,Yes,No,Poor,4.26,No,Occasional,Moderate,2,High,Medium,Moderate,Yes
+51,Student_51,18,Female,ST,Regular,City_45,IT,6,83.11,9.1,62.49,3,82.69,137499.26,PhD,No,No,Average,6.06,No,Rare,Moderate,5,Low,High,Strong,Yes
+52,Student_52,17,Male,SC,Scholarship,City_15,EEE,3,97.76,9.02,53.26,4,75.98,365450.13,Postgraduate,Yes,Yes,Average,4.22,No,Occasional,Active,0,Medium,Medium,Weak,Yes
+53,Student_53,20,Other,SC,Scholarship,City_46,IT,8,57.67,9.93,85.19,0,51.31,886011.66,Undergraduate,Yes,No,Average,1.45,No,Rare,Active,2,Medium,Medium,Weak,No
+54,Student_54,20,Male,OBC,Management,City_12,Civil,3,53.15,5.54,57.37,5,88.37,614528.22,High School,Yes,Yes,Good,4.96,Yes,Rare,Moderate,6,High,Medium,Strong,Yes
+55,Student_55,22,Other,Other,Regular,City_17,CSE,1,54.96,6.26,51.05,5,95.18,996324.5,PhD,No,No,Poor,7.38,No,Occasional,Active,1,Low,High,Moderate,Yes
+56,Student_56,25,Female,ST,Regular,City_8,Mechanical,6,77.55,4.66,93.21,3,97.74,953546.0,PhD,Yes,No,Good,6.63,Yes,Rare,Moderate,6,Medium,Low,Weak,Yes
+57,Student_57,24,Male,Other,Management,City_40,CSE,6,69.59,7.17,43.11,0,87.04,920999.42,Diploma,No,No,Good,2.55,Yes,Frequent,Active,8,Medium,Low,Strong,No
+58,Student_58,21,Male,Other,Management,City_16,Civil,5,62.66,4.55,72.68,2,88.0,598157.14,Postgraduate,Yes,No,Good,5.86,Yes,Occasional,Active,4,Medium,High,Weak,No
+59,Student_59,25,Male,ST,Regular,City_46,Mechanical,8,81.44,6.32,88.45,1,87.08,867285.65,PhD,Yes,Yes,Good,5.55,Yes,Frequent,Low,5,High,Medium,Weak,No
+60,Student_60,17,Other,Other,Scholarship,City_35,ECE,8,90.11,5.34,53.37,1,72.48,229558.81,PhD,Yes,Yes,Poor,1.59,Yes,Frequent,Active,1,High,High,Weak,No
+61,Student_61,18,Other,General,Scholarship,City_44,Civil,3,71.61,8.36,63.03,4,76.05,293270.52,Diploma,No,No,Average,2.0,No,Frequent,Moderate,1,Medium,High,Strong,Yes
+62,Student_62,25,Other,Other,Scholarship,City_20,Mechanical,7,98.82,7.07,64.62,2,63.74,153905.97,Diploma,No,Yes,Good,6.55,Yes,Occasional,Low,1,High,High,Moderate,Yes
+63,Student_63,18,Male,OBC,Scholarship,City_19,EEE,4,96.02,6.87,50.37,0,70.56,616422.82,Diploma,Yes,No,Poor,5.82,Yes,Occasional,Low,0,High,High,Moderate,No
+64,Student_64,22,Male,OBC,Management,City_36,ECE,2,90.07,4.59,49.76,0,83.02,173794.96,PhD,No,No,Good,3.13,No,Rare,Active,8,High,High,Moderate,No
+65,Student_65,25,Male,SC,Regular,City_21,Civil,2,67.93,6.83,40.22,0,74.03,360021.53,Postgraduate,No,No,Average,1.75,Yes,Rare,Moderate,1,Low,Low,Strong,Yes
+66,Student_66,18,Female,Other,Regular,City_19,EEE,1,78.91,9.01,96.87,1,84.39,963045.56,Undergraduate,No,No,Average,2.33,Yes,Occasional,Active,7,Low,Low,Strong,No
+67,Student_67,17,Male,OBC,Regular,City_12,IT,8,65.94,9.48,64.7,4,68.93,260203.31,PhD,Yes,Yes,Poor,7.5,No,Frequent,Moderate,0,Low,High,Weak,No
+68,Student_68,24,Other,General,Management,City_27,Mechanical,4,94.52,8.84,66.98,2,80.62,658576.83,Postgraduate,Yes,Yes,Good,2.57,No,Frequent,Moderate,10,Medium,High,Moderate,No
+69,Student_69,19,Other,General,Management,City_1,Civil,8,79.74,7.38,67.72,3,59.73,168249.71,Undergraduate,Yes,Yes,Poor,6.53,Yes,Rare,Moderate,9,Low,Medium,Strong,Yes
+70,Student_70,17,Other,Other,Regular,City_1,ECE,3,50.11,6.81,73.45,4,52.06,991690.45,High School,Yes,No,Average,5.47,Yes,Occasional,Active,2,Low,Medium,Weak,Yes
+71,Student_71,17,Female,General,Management,City_42,ECE,5,99.03,9.73,74.91,5,53.51,714601.49,Diploma,Yes,No,Poor,2.62,Yes,Occasional,Low,6,Low,Medium,Strong,No
+72,Student_72,23,Other,Other,Management,City_10,EEE,6,54.9,5.19,81.99,0,80.26,778854.72,Postgraduate,Yes,Yes,Good,7.28,No,Rare,Low,9,Low,Medium,Moderate,Yes
+73,Student_73,20,Male,General,Regular,City_19,CSE,2,58.56,4.87,77.74,5,55.05,421529.86,Postgraduate,No,No,Average,5.03,No,Rare,Moderate,8,Medium,High,Strong,Yes
+74,Student_74,19,Male,OBC,Management,City_9,EEE,6,58.93,5.86,79.44,2,69.67,671903.33,High School,No,Yes,Average,5.63,Yes,Occasional,Moderate,6,High,Medium,Moderate,No
+75,Student_75,21,Male,Other,Management,City_26,IT,6,63.65,8.65,85.24,3,67.57,995042.62,Diploma,No,No,Poor,2.03,No,Rare,Low,3,High,Low,Strong,Yes
+76,Student_76,23,Male,General,Management,City_17,CSE,3,82.62,5.82,82.01,0,64.1,333746.25,Postgraduate,No,No,Poor,4.45,Yes,Rare,Low,1,Low,High,Strong,Yes
+77,Student_77,22,Male,General,Regular,City_35,CSE,3,84.67,4.92,45.45,0,79.39,495341.24,Postgraduate,Yes,No,Good,5.73,No,Rare,Low,2,Low,Low,Weak,No
+78,Student_78,17,Female,SC,Regular,City_3,Civil,3,76.95,5.58,89.6,4,64.47,238633.23,Diploma,Yes,Yes,Good,5.25,Yes,Rare,Active,2,High,Low,Moderate,No
+79,Student_79,19,Male,OBC,Scholarship,City_17,Mechanical,7,67.6,4.99,46.16,3,91.45,606148.64,Undergraduate,No,No,Good,3.38,No,Frequent,Active,0,Low,High,Moderate,Yes
+80,Student_80,17,Other,ST,Regular,City_28,Civil,7,73.38,7.55,51.74,5,97.38,527643.43,High School,Yes,Yes,Poor,5.02,Yes,Frequent,Active,9,High,Medium,Weak,Yes
+81,Student_81,25,Male,SC,Scholarship,City_17,CSE,8,70.22,8.54,62.67,1,77.01,957371.21,PhD,No,Yes,Average,6.09,Yes,Frequent,Low,2,Medium,Medium,Strong,Yes
+82,Student_82,19,Male,General,Management,City_7,CSE,8,52.54,6.01,41.73,5,99.92,868624.67,Undergraduate,No,Yes,Poor,5.8,Yes,Rare,Active,0,High,Medium,Moderate,Yes
+83,Student_83,22,Male,SC,Scholarship,City_28,EEE,5,84.01,6.53,82.25,2,58.91,525029.1,Postgraduate,Yes,Yes,Average,4.8,No,Frequent,Low,7,Medium,Medium,Weak,No
+84,Student_84,24,Female,ST,Scholarship,City_6,IT,6,71.54,8.6,69.39,5,50.55,498104.93,Diploma,No,Yes,Poor,5.85,No,Occasional,Low,3,High,Medium,Moderate,Yes
+85,Student_85,19,Female,SC,Management,City_10,Mechanical,5,73.11,4.6,65.62,3,95.9,750300.21,PhD,Yes,No,Good,1.04,No,Occasional,Active,4,High,High,Moderate,Yes
+86,Student_86,23,Male,OBC,Scholarship,City_25,CSE,1,54.23,6.33,64.39,2,93.84,156374.49,High School,No,Yes,Good,4.11,Yes,Frequent,Low,1,Medium,Low,Moderate,No
+87,Student_87,25,Other,Other,Scholarship,City_20,IT,8,83.9,9.07,96.7,1,68.5,224666.23,Undergraduate,Yes,Yes,Good,5.76,Yes,Frequent,Low,4,Low,High,Weak,Yes
+88,Student_88,21,Other,ST,Management,City_19,Civil,5,66.67,8.6,77.43,1,66.37,867108.87,PhD,No,No,Poor,4.74,No,Rare,Low,3,Low,Medium,Weak,No
+89,Student_89,24,Male,OBC,Scholarship,City_26,EEE,6,91.46,6.16,67.32,1,82.08,236602.27,High School,Yes,No,Poor,4.49,Yes,Occasional,Low,8,Low,High,Weak,Yes
+90,Student_90,20,Male,OBC,Scholarship,City_12,Mechanical,5,64.4,4.54,58.65,1,96.41,328344.66,Diploma,Yes,Yes,Good,7.38,No,Rare,Low,6,Low,Medium,Strong,No
+91,Student_91,19,Other,Other,Regular,City_36,Mechanical,6,91.67,8.38,94.28,3,65.03,163828.96,PhD,Yes,No,Average,4.63,Yes,Occasional,Moderate,9,Medium,Medium,Weak,Yes
+92,Student_92,18,Female,Other,Management,City_5,Civil,7,52.55,8.47,82.92,4,63.49,289797.81,Undergraduate,Yes,No,Good,7.12,No,Occasional,Moderate,7,Low,Low,Strong,Yes
+93,Student_93,23,Other,ST,Scholarship,City_40,CSE,5,57.51,9.69,60.74,5,56.0,501352.39,Postgraduate,No,Yes,Poor,2.64,No,Rare,Moderate,7,Medium,Low,Weak,Yes
+94,Student_94,23,Female,Other,Regular,City_49,CSE,3,78.84,5.6,78.73,5,65.76,727433.07,High School,No,Yes,Good,6.92,No,Rare,Moderate,4,Low,Low,Strong,Yes
+95,Student_95,19,Female,SC,Management,City_41,ECE,1,99.03,6.66,95.99,0,91.36,392621.7,Postgraduate,No,No,Good,7.14,No,Rare,Moderate,8,High,High,Strong,No
+96,Student_96,25,Male,Other,Management,City_39,EEE,5,93.61,7.45,99.64,0,72.98,841474.22,Postgraduate,Yes,No,Average,7.48,Yes,Frequent,Active,0,High,Medium,Weak,Yes
+97,Student_97,22,Male,General,Regular,City_39,Mechanical,4,73.01,7.27,87.99,0,68.67,448915.35,PhD,No,No,Average,1.56,No,Rare,Moderate,1,High,Low,Weak,Yes
+98,Student_98,19,Female,General,Management,City_12,ECE,7,92.44,4.63,78.81,4,87.04,399667.77,Postgraduate,No,No,Good,5.02,Yes,Frequent,Low,4,Low,Medium,Strong,No
+99,Student_99,19,Female,ST,Regular,City_46,Civil,1,56.76,5.64,91.1,0,63.95,591928.35,PhD,No,No,Poor,2.82,Yes,Frequent,Active,1,High,High,Moderate,No
+100,Student_100,19,Male,General,Management,City_28,Civil,2,88.76,7.49,71.66,2,73.87,304933.75,Undergraduate,No,No,Poor,1.87,Yes,Frequent,Low,4,Low,Low,Moderate,No
+101,Student_101,18,Other,OBC,Regular,City_8,Mechanical,2,69.42,6.47,82.05,0,69.63,549891.01,Undergraduate,Yes,No,Poor,1.93,Yes,Occasional,Active,9,Low,Medium,Strong,No
+102,Student_102,18,Male,SC,Regular,City_7,EEE,2,90.44,9.99,40.27,0,81.64,327421.93,Postgraduate,Yes,Yes,Poor,4.46,Yes,Frequent,Moderate,2,Medium,Medium,Moderate,Yes
+103,Student_103,23,Female,SC,Regular,City_43,ECE,4,98.28,9.56,97.79,3,66.51,957318.26,Diploma,No,Yes,Poor,7.12,No,Rare,Low,9,Medium,Medium,Moderate,No
+104,Student_104,18,Other,ST,Management,City_29,CSE,6,67.03,4.72,64.91,4,69.78,635247.82,Postgraduate,No,Yes,Average,7.52,No,Occasional,Active,0,Low,Medium,Strong,Yes
+105,Student_105,25,Female,ST,Scholarship,City_40,ECE,1,63.94,6.79,94.8,4,52.58,381390.18,High School,No,Yes,Average,5.92,No,Rare,Low,2,Low,High,Moderate,Yes
+106,Student_106,25,Other,General,Scholarship,City_41,Civil,6,86.28,8.92,74.88,3,92.58,912951.88,PhD,Yes,Yes,Average,2.54,Yes,Occasional,Moderate,1,Medium,High,Weak,No
+107,Student_107,21,Other,SC,Scholarship,City_33,CSE,5,94.95,6.64,90.37,0,50.45,869563.34,High School,No,Yes,Poor,1.6,Yes,Rare,Moderate,9,Medium,High,Moderate,Yes
+108,Student_108,19,Male,Other,Scholarship,City_46,EEE,5,65.08,4.94,94.63,3,84.24,580446.47,Postgraduate,No,Yes,Poor,6.87,No,Rare,Active,5,Low,High,Moderate,Yes
+109,Student_109,20,Female,SC,Management,City_23,CSE,7,85.37,8.01,80.13,3,82.83,488967.72,Postgraduate,No,No,Average,7.36,Yes,Occasional,Low,8,Medium,Medium,Moderate,No
+110,Student_110,19,Other,OBC,Scholarship,City_26,ECE,4,92.95,5.15,68.34,3,60.24,418401.37,PhD,Yes,No,Average,6.84,No,Rare,Moderate,3,Low,Medium,Weak,Yes
+111,Student_111,19,Male,SC,Regular,City_24,Mechanical,6,71.96,8.35,77.11,5,78.75,996772.2,Postgraduate,Yes,Yes,Poor,6.95,Yes,Frequent,Low,1,Medium,Low,Weak,Yes
+112,Student_112,19,Female,Other,Regular,City_39,ECE,8,53.77,8.08,93.42,3,86.69,412177.0,Postgraduate,No,No,Good,3.64,Yes,Frequent,Low,1,High,Medium,Weak,Yes
+113,Student_113,20,Other,OBC,Management,City_35,EEE,3,51.6,8.16,58.05,1,83.84,388912.32,Diploma,Yes,No,Poor,6.02,No,Frequent,Low,8,Low,Low,Moderate,Yes
+114,Student_114,20,Male,ST,Scholarship,City_24,Mechanical,8,92.44,4.48,82.54,2,98.0,814408.1,PhD,Yes,Yes,Average,6.58,Yes,Rare,Active,5,Low,Medium,Weak,Yes
+115,Student_115,19,Other,ST,Management,City_4,Mechanical,8,99.48,6.37,68.0,5,86.47,971532.44,Diploma,Yes,No,Poor,6.53,Yes,Occasional,Active,10,High,Low,Moderate,Yes
+116,Student_116,22,Other,SC,Scholarship,City_22,Mechanical,7,85.81,8.8,81.01,1,96.46,562404.38,High School,Yes,Yes,Average,2.51,Yes,Rare,Moderate,2,Medium,High,Strong,Yes
+117,Student_117,18,Male,General,Scholarship,City_41,Mechanical,3,73.6,4.91,98.92,0,65.86,806300.17,High School,No,No,Good,4.22,Yes,Rare,Active,5,Low,Low,Strong,No
+118,Student_118,22,Male,ST,Scholarship,City_23,Mechanical,3,96.23,9.81,87.5,1,51.07,394116.73,Undergraduate,No,No,Good,4.36,No,Rare,Low,8,High,Low,Weak,Yes
+119,Student_119,18,Other,ST,Scholarship,City_17,IT,7,78.64,8.19,40.38,5,95.67,867187.46,High School,Yes,No,Average,1.13,Yes,Occasional,Low,5,Low,High,Weak,Yes
+120,Student_120,24,Other,General,Scholarship,City_50,CSE,1,51.32,6.63,71.39,5,80.78,799343.43,High School,No,Yes,Average,7.74,No,Occasional,Active,10,Medium,High,Weak,No
+121,Student_121,23,Other,SC,Regular,City_32,Civil,7,67.06,8.45,80.6,5,74.76,199755.7,High School,No,No,Average,5.81,No,Occasional,Active,0,Medium,Low,Strong,Yes
+122,Student_122,24,Female,SC,Scholarship,City_19,Mechanical,6,93.15,5.37,98.69,2,78.97,295834.66,Diploma,No,No,Average,1.59,Yes,Occasional,Active,3,Low,Low,Weak,No
+123,Student_123,20,Male,General,Regular,City_18,Mechanical,5,90.83,4.94,77.78,3,62.77,607146.56,PhD,No,No,Poor,1.13,No,Rare,Low,1,Medium,Medium,Strong,No
+124,Student_124,17,Male,SC,Scholarship,City_28,Civil,7,73.04,4.4,43.36,0,85.21,702777.85,Undergraduate,Yes,No,Poor,5.02,No,Occasional,Moderate,6,Low,Medium,Weak,Yes
+125,Student_125,21,Other,ST,Management,City_21,CSE,2,51.06,7.8,46.82,0,66.5,757008.65,Diploma,No,Yes,Poor,7.2,No,Rare,Moderate,1,Low,Low,Moderate,Yes
+126,Student_126,25,Other,OBC,Management,City_18,CSE,7,74.01,9.18,87.74,2,65.63,459541.78,Undergraduate,Yes,No,Good,5.86,Yes,Occasional,Low,2,Medium,Low,Strong,No
+127,Student_127,20,Female,General,Scholarship,City_36,CSE,4,95.41,6.26,72.62,3,97.75,137582.68,Postgraduate,No,Yes,Poor,4.05,No,Rare,Active,0,Medium,High,Weak,Yes
+128,Student_128,19,Male,General,Regular,City_46,ECE,6,65.63,5.31,75.54,2,77.57,662073.23,Diploma,No,Yes,Poor,3.94,Yes,Frequent,Low,7,High,Medium,Weak,Yes
+129,Student_129,19,Other,Other,Regular,City_9,IT,8,58.05,8.1,67.72,0,67.13,725817.53,Diploma,No,No,Poor,3.04,No,Frequent,Moderate,5,Low,Medium,Strong,No
+130,Student_130,21,Female,ST,Management,City_14,EEE,5,72.5,4.27,67.11,1,55.42,769411.06,High School,Yes,No,Poor,4.34,No,Frequent,Low,7,Low,High,Weak,No
+131,Student_131,18,Female,ST,Regular,City_5,IT,1,65.31,9.75,59.45,0,85.21,922767.18,Postgraduate,Yes,No,Good,3.46,No,Occasional,Low,10,Medium,Medium,Weak,No
+132,Student_132,18,Female,OBC,Regular,City_15,Mechanical,3,86.95,8.62,56.51,5,96.69,245408.98,Postgraduate,No,No,Poor,7.23,Yes,Frequent,Low,7,Low,Low,Strong,Yes
+133,Student_133,17,Female,Other,Regular,City_10,CSE,3,91.37,6.83,86.96,1,50.74,269476.9,PhD,Yes,No,Poor,6.24,No,Rare,Active,6,Medium,High,Moderate,Yes
+134,Student_134,17,Other,Other,Regular,City_34,ECE,1,82.05,6.43,78.51,0,78.62,224066.7,PhD,Yes,No,Poor,2.55,No,Rare,Active,2,Medium,Medium,Moderate,No
+135,Student_135,23,Female,ST,Management,City_30,IT,6,78.94,5.47,57.89,3,92.43,486008.3,High School,Yes,Yes,Good,3.48,No,Rare,Moderate,10,Low,Medium,Weak,Yes
+136,Student_136,19,Female,General,Management,City_32,IT,2,81.6,7.74,74.07,1,66.51,975339.75,High School,No,No,Good,4.68,Yes,Frequent,Active,9,Medium,Medium,Strong,No
+137,Student_137,21,Other,OBC,Scholarship,City_29,ECE,8,91.58,5.36,84.21,1,59.43,242344.71,PhD,No,No,Good,5.81,No,Occasional,Low,9,Low,Low,Strong,No
+138,Student_138,18,Male,SC,Management,City_16,Civil,5,89.49,7.98,62.83,4,76.34,939102.88,Postgraduate,No,No,Good,7.46,Yes,Rare,Active,3,Medium,High,Strong,Yes
+139,Student_139,17,Female,OBC,Management,City_12,EEE,4,90.88,8.92,76.29,5,94.1,767696.47,PhD,Yes,No,Good,6.27,Yes,Frequent,Low,9,Low,Medium,Weak,Yes
+140,Student_140,17,Male,General,Regular,City_22,IT,5,54.4,6.98,100.0,1,75.06,527385.76,High School,Yes,Yes,Average,3.8,Yes,Occasional,Low,10,High,High,Strong,No
+141,Student_141,20,Female,ST,Management,City_28,CSE,6,50.5,6.79,41.53,4,95.1,652192.53,Undergraduate,No,No,Good,5.8,Yes,Frequent,Low,8,Medium,High,Moderate,No
+142,Student_142,17,Female,General,Scholarship,City_32,CSE,7,92.52,9.98,57.77,2,88.85,696598.58,High School,No,No,Average,6.8,No,Rare,Active,1,Low,Low,Weak,No
+143,Student_143,20,Male,Other,Regular,City_49,Mechanical,7,56.17,5.23,95.58,5,74.79,980834.66,Postgraduate,No,Yes,Poor,1.24,No,Frequent,Moderate,4,Low,High,Strong,Yes
+144,Student_144,20,Female,ST,Regular,City_27,Mechanical,5,97.42,5.43,92.87,5,88.58,256406.06,Undergraduate,Yes,Yes,Average,4.03,Yes,Occasional,Moderate,9,High,Low,Weak,Yes
+145,Student_145,18,Male,SC,Regular,City_10,CSE,4,89.12,4.95,59.0,4,86.33,444074.74,Postgraduate,Yes,Yes,Good,3.54,Yes,Frequent,Active,5,High,Medium,Weak,Yes
+146,Student_146,20,Female,OBC,Management,City_49,IT,3,91.42,5.09,45.96,4,98.71,195766.32,High School,Yes,Yes,Good,4.17,No,Rare,Moderate,1,Low,Low,Moderate,Yes
+147,Student_147,21,Male,ST,Scholarship,City_9,EEE,3,57.27,8.03,93.58,3,69.89,144922.99,PhD,No,Yes,Poor,3.28,No,Frequent,Low,4,Low,Medium,Weak,Yes
+148,Student_148,18,Male,ST,Regular,City_50,IT,8,50.13,7.77,48.64,3,54.06,603113.83,Undergraduate,No,No,Good,1.47,No,Rare,Low,0,Low,High,Moderate,Yes
+149,Student_149,17,Female,General,Scholarship,City_13,Civil,1,79.97,4.88,46.55,1,94.53,704811.33,Undergraduate,Yes,No,Average,5.07,No,Rare,Low,4,Low,Low,Moderate,No
+150,Student_150,17,Male,SC,Management,City_24,EEE,4,94.94,6.03,63.49,5,60.69,878174.73,Diploma,Yes,Yes,Poor,1.27,Yes,Frequent,Low,4,High,High,Moderate,Yes
+151,Student_151,18,Male,OBC,Management,City_25,IT,4,52.47,5.72,86.33,3,81.42,898583.91,Diploma,Yes,No,Poor,3.56,No,Rare,Active,5,High,Low,Moderate,No
+152,Student_152,19,Female,SC,Management,City_43,Civil,6,59.97,8.41,40.85,2,77.35,701534.53,PhD,Yes,No,Poor,3.88,Yes,Frequent,Low,3,Low,High,Moderate,No
+153,Student_153,23,Male,ST,Scholarship,City_19,Mechanical,3,50.7,8.96,64.31,5,50.31,132783.78,Diploma,Yes,Yes,Average,4.1,Yes,Frequent,Moderate,3,High,Low,Weak,Yes
+154,Student_154,17,Male,OBC,Scholarship,City_31,ECE,2,94.85,7.32,85.7,3,50.43,382039.04,Diploma,Yes,Yes,Average,3.3,Yes,Rare,Moderate,1,High,Low,Moderate,No
+155,Student_155,25,Other,General,Regular,City_50,Civil,6,85.19,9.17,86.1,4,55.51,870937.41,High School,No,No,Good,2.95,No,Occasional,Moderate,4,High,High,Strong,Yes
+156,Student_156,25,Male,General,Scholarship,City_50,EEE,4,84.09,4.38,77.26,2,84.89,564456.59,PhD,Yes,No,Poor,2.0,Yes,Rare,Active,9,Low,Medium,Strong,No
+157,Student_157,25,Other,SC,Regular,City_12,CSE,2,79.13,9.49,45.06,2,64.51,971186.6,Undergraduate,No,Yes,Good,5.28,Yes,Occasional,Moderate,4,High,Medium,Strong,Yes
+158,Student_158,17,Male,General,Regular,City_3,ECE,3,90.75,5.8,43.54,1,54.23,295871.05,High School,No,Yes,Good,7.82,Yes,Rare,Low,5,Low,High,Weak,No
+159,Student_159,21,Female,SC,Scholarship,City_45,IT,7,96.55,9.39,45.94,2,66.54,653086.2,PhD,Yes,No,Good,6.69,No,Occasional,Low,3,Low,Low,Weak,Yes
+160,Student_160,18,Other,ST,Scholarship,City_47,EEE,8,57.48,8.33,66.97,5,56.6,872958.51,High School,Yes,Yes,Poor,1.64,No,Rare,Active,9,Medium,Low,Moderate,No
+161,Student_161,25,Male,ST,Scholarship,City_37,IT,1,67.26,9.88,97.21,4,64.51,975908.93,Diploma,Yes,No,Average,6.35,No,Rare,Moderate,6,Low,High,Moderate,No
+162,Student_162,20,Female,Other,Regular,City_40,CSE,4,59.27,9.07,98.83,4,60.53,330253.58,PhD,Yes,No,Average,6.42,Yes,Frequent,Moderate,7,Medium,Medium,Weak,No
+163,Student_163,23,Male,Other,Scholarship,City_24,CSE,1,60.96,8.0,65.15,4,92.3,305464.99,Diploma,No,Yes,Average,1.3,No,Frequent,Low,1,High,Medium,Weak,No
+164,Student_164,25,Other,Other,Management,City_37,IT,2,91.77,6.4,72.18,0,64.19,949831.24,PhD,No,No,Average,2.77,No,Rare,Low,0,Medium,Low,Moderate,Yes
+165,Student_165,25,Other,OBC,Regular,City_10,ECE,3,57.77,4.32,44.98,2,86.99,109737.3,PhD,No,Yes,Good,1.15,Yes,Frequent,Low,2,Medium,Medium,Moderate,Yes
+166,Student_166,21,Male,ST,Scholarship,City_49,Civil,4,73.03,6.52,59.96,0,56.91,271050.63,Diploma,Yes,No,Good,7.51,Yes,Frequent,Moderate,10,High,Medium,Weak,No
+167,Student_167,24,Other,OBC,Management,City_49,Civil,1,82.31,5.2,92.13,1,89.57,835898.09,Diploma,No,No,Average,4.77,No,Rare,Moderate,0,Low,Medium,Weak,Yes
+168,Student_168,25,Other,General,Regular,City_3,IT,5,71.19,9.8,88.82,2,56.17,188103.35,PhD,No,No,Poor,5.02,Yes,Frequent,Low,10,Medium,High,Weak,No
+169,Student_169,19,Male,Other,Management,City_43,EEE,8,55.33,4.45,83.55,3,69.25,268607.27,Undergraduate,Yes,No,Good,4.48,Yes,Frequent,Moderate,3,Low,Low,Weak,Yes
+170,Student_170,22,Male,ST,Scholarship,City_17,IT,3,78.89,8.85,44.14,5,71.74,271887.79,PhD,Yes,No,Poor,6.97,No,Occasional,Low,4,Medium,High,Weak,No
+171,Student_171,25,Male,ST,Regular,City_17,CSE,5,57.67,8.16,75.04,3,92.07,919820.58,High School,No,No,Good,5.48,Yes,Frequent,Moderate,9,High,High,Weak,No
+172,Student_172,19,Male,ST,Regular,City_11,Civil,3,92.87,6.63,56.95,0,56.09,459348.71,Diploma,Yes,No,Average,5.37,No,Occasional,Active,8,High,Medium,Strong,No
+173,Student_173,18,Male,OBC,Management,City_35,Civil,4,54.38,6.9,45.42,1,90.34,298173.2,High School,Yes,No,Average,2.19,No,Rare,Active,2,Medium,Low,Strong,Yes
+174,Student_174,22,Other,Other,Regular,City_19,CSE,5,87.35,4.96,40.87,5,71.04,479900.88,PhD,No,No,Good,4.92,Yes,Rare,Low,10,High,Medium,Moderate,No
+175,Student_175,22,Female,SC,Management,City_9,IT,4,95.74,8.91,58.61,3,56.56,772873.17,Diploma,No,Yes,Good,4.95,No,Occasional,Low,10,High,High,Strong,Yes
+176,Student_176,19,Female,General,Management,City_32,CSE,3,50.9,9.81,83.24,1,65.96,573943.84,Diploma,No,Yes,Average,3.85,No,Frequent,Low,1,High,Low,Strong,No
+177,Student_177,18,Male,Other,Regular,City_32,IT,5,70.15,4.62,69.16,0,94.28,734033.92,High School,Yes,No,Good,2.06,Yes,Frequent,Active,0,High,Medium,Strong,Yes
+178,Student_178,21,Female,ST,Management,City_42,Mechanical,6,70.14,7.19,92.73,0,55.23,393831.32,High School,No,No,Good,4.16,No,Rare,Active,2,Low,Low,Weak,Yes
+179,Student_179,18,Female,Other,Management,City_32,CSE,2,69.22,9.94,48.98,3,65.77,617585.37,Diploma,No,No,Average,5.3,No,Rare,Moderate,7,Medium,Medium,Moderate,Yes
+180,Student_180,23,Female,ST,Regular,City_26,CSE,8,60.44,4.78,84.0,2,83.07,850790.76,High School,Yes,No,Good,1.64,No,Rare,Moderate,6,Low,Medium,Moderate,Yes
+181,Student_181,20,Female,General,Scholarship,City_39,CSE,1,72.59,6.61,47.0,0,57.12,178371.44,Undergraduate,No,Yes,Poor,3.82,Yes,Rare,Moderate,4,Medium,Low,Moderate,No
+182,Student_182,21,Female,OBC,Scholarship,City_3,IT,1,78.87,7.15,70.05,0,64.77,662862.66,Undergraduate,Yes,Yes,Average,2.54,No,Occasional,Low,7,Low,High,Strong,Yes
+183,Student_183,17,Male,SC,Management,City_16,IT,7,86.19,5.49,60.53,5,89.97,293537.12,Postgraduate,No,Yes,Good,4.08,No,Frequent,Active,9,Medium,High,Weak,No
+184,Student_184,20,Other,OBC,Management,City_17,Civil,5,81.27,6.72,46.65,2,98.56,711428.07,PhD,Yes,Yes,Poor,4.16,No,Frequent,Low,1,Low,High,Strong,Yes
+185,Student_185,21,Other,ST,Regular,City_25,Mechanical,2,72.31,7.27,42.88,3,50.15,115495.47,Undergraduate,No,Yes,Average,5.32,No,Rare,Moderate,10,Medium,Medium,Weak,Yes
+186,Student_186,21,Female,OBC,Scholarship,City_14,ECE,2,79.45,6.05,56.04,2,71.86,404171.88,Postgraduate,Yes,Yes,Average,4.08,No,Occasional,Moderate,5,High,Low,Strong,No
+187,Student_187,24,Other,ST,Scholarship,City_46,ECE,6,61.76,6.95,58.57,1,98.7,941059.88,Postgraduate,Yes,No,Good,1.33,Yes,Occasional,Active,0,High,Medium,Weak,No
+188,Student_188,22,Male,OBC,Regular,City_14,CSE,3,91.97,5.43,77.09,2,89.55,516104.3,Diploma,Yes,Yes,Good,2.88,No,Frequent,Low,3,High,Low,Strong,Yes
+189,Student_189,25,Male,Other,Regular,City_27,Civil,4,83.45,8.85,45.31,4,98.63,995405.2,Postgraduate,No,Yes,Poor,4.73,No,Occasional,Moderate,5,Medium,High,Weak,No
+190,Student_190,21,Female,Other,Scholarship,City_22,Mechanical,5,71.01,9.54,67.14,5,63.99,365328.03,Postgraduate,Yes,Yes,Good,7.35,Yes,Rare,Low,5,Medium,High,Strong,Yes
+191,Student_191,19,Female,OBC,Management,City_6,CSE,3,55.44,5.94,71.93,5,51.35,446952.65,High School,Yes,No,Poor,5.27,No,Frequent,Moderate,0,Low,Medium,Moderate,No
+192,Student_192,19,Male,Other,Management,City_37,EEE,6,57.05,6.64,48.14,2,60.74,826076.85,Undergraduate,No,No,Poor,4.51,No,Rare,Low,10,Low,High,Strong,No
+193,Student_193,25,Female,Other,Regular,City_44,CSE,6,66.38,5.95,78.68,0,75.71,925956.3,PhD,No,Yes,Good,2.34,Yes,Occasional,Moderate,3,Low,Low,Moderate,No
+194,Student_194,23,Female,General,Management,City_48,Mechanical,6,54.04,5.19,40.32,1,67.21,731775.72,High School,Yes,No,Good,3.7,No,Frequent,Moderate,6,Low,Medium,Moderate,Yes
+195,Student_195,25,Male,ST,Regular,City_36,CSE,1,80.45,5.07,89.5,5,87.38,592693.44,Undergraduate,No,Yes,Average,7.9,No,Frequent,Active,1,Low,Medium,Moderate,Yes
+196,Student_196,22,Other,General,Scholarship,City_25,ECE,7,77.95,4.18,99.16,2,90.56,640850.1,Postgraduate,Yes,No,Good,1.08,No,Rare,Low,10,Medium,High,Weak,Yes
+197,Student_197,24,Female,OBC,Scholarship,City_50,ECE,8,82.79,7.13,50.35,3,87.01,854914.69,High School,Yes,No,Good,3.6,No,Occasional,Low,6,High,High,Strong,Yes
+198,Student_198,18,Male,Other,Scholarship,City_9,ECE,8,72.26,4.68,47.66,0,95.29,176527.64,Postgraduate,No,Yes,Poor,6.05,No,Rare,Low,4,High,High,Weak,Yes
+199,Student_199,21,Female,OBC,Scholarship,City_25,EEE,4,57.74,4.74,85.34,2,99.81,268842.18,PhD,Yes,Yes,Poor,7.74,No,Rare,Active,10,High,High,Moderate,Yes
+200,Student_200,20,Female,Other,Regular,City_48,IT,2,88.95,9.24,42.74,4,66.06,996239.83,High School,Yes,No,Good,6.22,No,Frequent,Moderate,2,Low,Low,Strong,Yes

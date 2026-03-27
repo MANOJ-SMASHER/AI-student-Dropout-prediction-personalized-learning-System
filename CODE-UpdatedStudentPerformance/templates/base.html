@@ -1,0 +1,1001 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Performance Monitoring System{% endblock %}</title>
+    
+    <!-- Bootstrap 5.3 with dark theme support -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-lavender: #2a1b3d;  /* Dark lavender background */
+            --secondary-lavender: #3d2b5a; /* Slightly lighter lavender */
+            --accent-lavender-light: #9b7fd3; /* Light lavender accent */
+            --accent-lavender: #7c5cb0; /* Medium lavender */
+            --accent-lavender-dark: #5e3e8f; /* Dark lavender accent */
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+            --text-primary: #F9FAFB;
+            --text-secondary: #d1c4e9; /* Light lavender text */
+            --border-color: #4a3868; /* Lavender border */
+            --card-bg: #352548; /* Card background - lavender shade */
+            --hover-bg: #46345f; /* Hover background - lighter lavender */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-lavender);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            background: var(--secondary-lavender) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-brand i {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-right: 0.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary) !important;
+            background: var(--hover-bg);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+        }
+
+        .user-badge {
+            background: var(--hover-bg);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-badge i {
+            color: var(--accent-lavender-light);
+            margin-right: 0.5rem;
+        }
+
+        .badge.bg-primary {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark)) !important;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--secondary-lavender);
+            min-height: calc(100vh - 80px);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar .list-group {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .sidebar .list-group-item {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .list-group-item i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 24px;
+            color: var(--accent-lavender-light);
+        }
+
+        .sidebar .list-group-item:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .sidebar .list-group-item.active {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            color: white;
+            box-shadow: 0 4px 10px rgba(124, 92, 176, 0.3);
+        }
+
+        .sidebar .list-group-item.active i {
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            background: var(--primary-lavender);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-lavender-light);
+        }
+
+        .card-header {
+            background: var(--hover-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .card-header i {
+            color: var(--accent-lavender-light);
+            margin-right: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-footer {
+            background: var(--hover-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0 20px 20px !important;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: linear-gradient(135deg, var(--card-bg), var(--hover-bg));
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-lavender-light);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Risk Level Colors */
+        .risk-low { 
+            color: var(--accent-success) !important;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        
+        .risk-medium { 
+            color: var(--accent-warning) !important;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        
+        .risk-high { 
+            color: var(--accent-danger) !important;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            border-radius: 30px;
+        }
+
+        .badge.bg-success { background: var(--accent-success) !important; }
+        .badge.bg-warning { background: var(--accent-warning) !important; }
+        .badge.bg-danger { background: var(--accent-danger) !important; }
+        .badge.bg-info { background: var(--accent-lavender-light) !important; }
+
+        /* Tables */
+        .table {
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .table thead th {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: var(--border-color);
+        }
+
+        .table tbody tr:hover {
+            background: var(--hover-bg);
+        }
+
+        /* Progress Bars */
+        .progress {
+            background: var(--hover-bg);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            border-radius: 10px;
+        }
+
+        .progress-bar.bg-success { background: var(--accent-success); }
+        .progress-bar.bg-warning { background: var(--accent-warning); }
+        .progress-bar.bg-danger { background: var(--accent-danger); }
+
+        /* Forms */
+        .form-control, .form-select {
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: var(--hover-bg);
+            border-color: var(--accent-lavender-light);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.2rem rgba(124, 92, 176, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .form-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 92, 176, 0.4);
+        }
+
+        .btn-outline-primary {
+            border: 1px solid var(--accent-lavender-light);
+            color: var(--accent-lavender-light);
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--accent-success);
+        }
+
+        .btn-danger {
+            background: var(--accent-danger);
+        }
+
+        .btn-warning {
+            background: var(--accent-warning);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--accent-lavender-light);
+            color: white;
+        }
+
+        /* Alerts */
+        .alert {
+            border: none;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-success);
+            border-left: 4px solid var(--accent-success);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-danger);
+            border-left: 4px solid var(--accent-danger);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-warning);
+            border-left: 4px solid var(--accent-warning);
+        }
+
+        .alert-info {
+            background: rgba(124, 92, 176, 0.15);
+            color: var(--accent-lavender-light);
+            border-left: 4px solid var(--accent-lavender-light);
+        }
+
+        /* Modals */
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            background: var(--hover-bg);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 20px 20px 0 0;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .modal-header .modal-title {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1.2rem 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-lavender);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-lavender-light);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Loading Spinner */
+        .spinner-border {
+            color: var(--accent-lavender-light) !important;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h5 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                margin-bottom: 2rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+            
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark));
+        }
+
+        .border-gradient {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+                        linear-gradient(135deg, var(--accent-lavender-light), var(--accent-lavender-dark)) border-box;
+        }
+
+        .shadow-custom {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% if session.user_id %}{% if session.role == 'student' %}{{ url_for('student_dashboard') }}{% elif session.role == 'teacher' %}{{ url_for('teacher_dashboard') }}{% elif session.role == 'parent' %}{{ url_for('parent_dashboard') }}{% endif %}{% else %}{{ url_for('index') }}{% endif %}">
+               
+                Student Performance Monitor
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if session.user_id %}
+                        <li class="nav-item me-2">
+                            <span class="user-badge">
+                                <i class="bi bi-person-circle"></i>
+                                {{ session.name }}
+                                <span class="badge bg-primary ms-2">{{ session.role|capitalize }}</span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('logout') }}">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Logout
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('signup') }}">
+                                <i class="bi bi-person-plus"></i>
+                                Sign Up
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            {% if session.user_id %}
+            <div class="col-lg-2 col-md-3 sidebar">
+                <div class="list-group list-group-flush">
+                    {% if session.role == 'student' %}
+                        <a href="{{ url_for('student_dashboard') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'student_dashboard' %}active{% endif %}">
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+                        </a>
+                        <a href="{{ url_for('update_profile') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'update_profile' %}active{% endif %}">
+                            <i class="bi bi-pencil-square"></i>
+                            Update Profile
+                        </a>
+                        <a href="{{ url_for('quiz') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'quiz' %}active{% endif %}">
+                            <i class="bi bi-question-circle"></i>
+                            Take Quiz
+                        </a>
+                        <a href="{{ url_for('view_study_schedule') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'view_study_schedule' %}active{% endif %}">
+                            <i class="bi bi-calendar-check"></i>
+                            Study Schedule
+                        </a>
+                        <a href="{{ url_for('risk_analysis') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'risk_analysis' %}active{% endif %}">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Risk Analysis
+                        </a>
+                    
+                    {% elif session.role == 'teacher' %}
+                        <a href="{{ url_for('teacher_dashboard') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'teacher_dashboard' %}active{% endif %}">
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+                        </a>
+                        <a href="{{ url_for('add_student') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'add_student' %}active{% endif %}">
+                            <i class="bi bi-person-plus"></i>
+                            Add Student
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="showScheduleMeetingModal()">
+                            <i class="bi bi-calendar-event"></i>
+                            Schedule Meeting
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="generateReport()">
+                            <i class="bi bi-file-text"></i>
+                            Generate Reports
+                        </a>
+                    
+                    {% elif session.role == 'parent' %}
+                        <a href="{{ url_for('parent_dashboard') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'parent_dashboard' %}active{% endif %}">
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Quick Stats in Sidebar -->
+                <div class="mt-4 px-3">
+                    <div class="stat-card p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon me-3" style="width: 45px; height: 45px;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div>
+                                <div class="stat-value" style="font-size: 1.5rem;">{{ session.risk_score|default('0') }}%</div>
+                                <div class="stat-label">Risk Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-10 col-md-9 main-content">
+            {% else %}
+            <div class="col-12 main-content">
+            {% endif %}
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category if category in ['success', 'danger', 'warning', 'info'] else 'info' }} alert-dismissible fade show fade-in" role="alert">
+                                <i class="bi {% if category == 'success' %}bi-check-circle{% elif category == 'danger' %}bi-exclamation-triangle{% elif category == 'warning' %}bi-exclamation-circle{% else %}bi-info-circle{% endif %} me-2"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <!-- Main Content Block -->
+                {% block content %}{% endblock %}
+                
+                <!-- Footer -->
+                {% if session.user_id %}
+                <footer class="footer">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6 text-md-start">
+                                <small>&copy; 2026 Student Performance Monitoring System. All rights reserved.</small>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <small>Powered by AI & Machine Learning</small>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Meeting Modal (for teacher) -->
+    {% if session.role == 'teacher' %}
+    <div class="modal fade" id="globalMeetingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Schedule Meeting
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="globalMeetingForm" method="POST" action="{{ url_for('schedule_meeting') }}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="global_student_id" class="form-label">
+                                <i class="bi bi-person me-1"></i>Select Student
+                            </label>
+                            <select class="form-select" id="global_student_id" name="student_id" required>
+                                <option value="">Choose a student...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="global_meeting_date" class="form-label">
+                                    <i class="bi bi-calendar me-1"></i>Meeting Date
+                                </label>
+                                <input type="date" class="form-control" id="global_meeting_date" name="meeting_date" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="global_meeting_time" class="form-label">
+                                    <i class="bi bi-clock me-1"></i>Meeting Time
+                                </label>
+                                <input type="time" class="form-control" id="global_meeting_time" name="meeting_time" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="global_agenda" class="form-label">
+                                <i class="bi bi-chat-dots me-1"></i>Agenda
+                            </label>
+                            <textarea class="form-control" id="global_agenda" name="agenda" rows="3" 
+                                      placeholder="Enter meeting agenda..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle me-1"></i>Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>Schedule Meeting
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Global functions for teacher actions
+    function showScheduleMeetingModal() {
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('global_meeting_date').min = today;
+        
+        // Fetch students list and populate dropdown
+        fetch('/api/students/list')
+            .then(response => response.json())
+            .then(students => {
+                const select = document.getElementById('global_student_id');
+                select.innerHTML = '<option value="">Choose a student...</option>';
+                students.forEach(student => {
+                    select.innerHTML += `<option value="${student.id}">${student.name} (${student.student_id || 'No ID'})</option>`;
+                });
+                
+                // Show modal
+                new bootstrap.Modal(document.getElementById('globalMeetingModal')).show();
+            })
+            .catch(error => {
+                console.error('Error fetching students:', error);
+                alert('Could not load students list. Please try again.');
+            });
+    }
+
+    function generateReport() {
+        if (confirm('Generate comprehensive report for all students? This may take a moment.')) {
+            showLoading();
+            window.location.href = "{{ url_for('generate_report') }}";
+        }
+    }
+    </script>
+    {% endif %}
+
+    <!-- Common JavaScript functions -->
+    <script>
+    // Utility function to get risk level class
+    function getRiskLevelClass(riskLevel) {
+        switch(riskLevel) {
+            case 'Low': return 'success';
+            case 'Medium': return 'warning';
+            case 'High': return 'danger';
+            default: return 'secondary';
+        }
+    }
+
+    // Utility function to get risk level icon
+    function getRiskLevelIcon(riskLevel) {
+        switch(riskLevel) {
+            case 'Low': return 'bi-emoji-smile';
+            case 'Medium': return 'bi-emoji-neutral';
+            case 'High': return 'bi-emoji-frown';
+            default: return 'bi-question-circle';
+        }
+    }
+
+    // Format date for display
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+        });
+    }
+
+    // Format time for display
+    function formatTime(timeString) {
+        if (!timeString) return 'N/A';
+        return timeString;
+    }
+
+    // Format currency
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        }).format(amount || 0);
+    }
+
+    // Show loading spinner
+    function showLoading() {
+        const spinner = document.createElement('div');
+        spinner.className = 'text-center my-5 fade-in';
+        spinner.id = 'loadingSpinner';
+        spinner.innerHTML = `
+            <div class="spinner-border" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-secondary">Loading...</p>
+        `;
+        document.querySelector('.main-content').prepend(spinner);
+    }
+
+    function hideLoading() {
+        const spinner = document.getElementById('loadingSpinner');
+        if (spinner) spinner.remove();
+    }
+
+    // Handle AJAX errors
+    function handleAjaxError(error) {
+        console.error('AJAX Error:', error);
+        hideLoading();
+        alert('An error occurred. Please try again.');
+    }
+
+    // Confirm action
+    function confirmAction(message, callback) {
+        if (confirm(message)) {
+            callback();
+        }
+    }
+
+    // Print current page
+    function printPage() {
+        window.print();
+    }
+
+    // Export table to CSV
+    function exportToCSV(tableId, filename) {
+        const table = document.getElementById(tableId);
+        if (!table) return;
+        
+        const rows = table.querySelectorAll('tr');
+        const csv = [];
+        
+        rows.forEach(row => {
+            const cols = row.querySelectorAll('td, th');
+            const rowData = [];
+            cols.forEach(col => rowData.push(col.innerText));
+            csv.push(rowData.join(','));
+        });
+        
+        const csvContent = csv.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || 'export.csv';
+        a.click();
+    }
+
+    // Debounce function for search inputs
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Initialize tooltips and popovers
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Bootstrap tooltips
+        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+            const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            tooltips.forEach(tooltip => new bootstrap.Tooltip(tooltip));
+        }
+
+        // Initialize Bootstrap popovers
+        if (typeof bootstrap !== 'undefined' && bootstrap.Popover) {
+            const popovers = document.querySelectorAll('[data-bs-toggle="popover"]');
+            popovers.forEach(popover => new bootstrap.Popover(popover));
+        }
+
+        // Add fade-in animation to main content
+        document.querySelector('.main-content')?.classList.add('fade-in');
+    });
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+
+{% block title %}Login - Student Performance Monitoring{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-5 col-lg-4">
+            <!-- Animated Login Card -->
+            <div class="card border-gradient hover-scale" data-aos="fade-up" data-aos-duration="800">
+                <div class="card-body p-4 p-lg-5">
+                    <!-- Header with Icon -->
+                    <div class="text-center mb-4">
+                        <div class="stat-icon mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));">
+                            <i class="bi bi-box-arrow-in-right" style="font-size: 2.5rem; color: white;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-2">Welcome Back</h2>
+                        <p class="text-secondary">Please login to your account</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+                        <div class="mb-4">
+                            <label for="email" class="form-label">
+                                <i class="bi bi-envelope me-2"></i>Email Address
+                            </label>
+                            <input type="email" 
+                                   class="form-control form-control-lg" 
+                                   id="email" 
+                                   name="email" 
+                                   placeholder="Enter your email"
+                                   required 
+                                   autocomplete="email"
+                                   value="{{ request.form.email }}">
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="bi bi-lock me-2"></i>Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" 
+                                       class="form-control form-control-lg" 
+                                       id="password" 
+                                       name="password" 
+                                       placeholder="Enter your password"
+                                       required 
+                                       autocomplete="current-password">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">Please enter your password.</div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" name="remember">
+                                <label class="form-check-label text-secondary" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <!-- Submit Button with Loading State -->
+                        <button type="submit" class="btn btn-primary w-100 btn-lg mb-4" id="loginBtn">
+                            <span class="normal-state">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                            </span>
+                            <span class="loading-state d-none">
+                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Logging in...
+                            </span>
+                        </button>
+
+                        <!-- Sign Up Link -->
+                        <div class="text-center">
+                            <p class="text-secondary mb-2">Don't have an account?</p>
+                            <a href="{{ url_for('signup') }}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-person-plus me-2"></i>Create New Account
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Social Login (Optional) -->
+                    <div class="text-center mt-4">
+                        <p class="text-secondary mb-3">Or continue with</p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button class="btn btn-outline-secondary rounded-circle p-3" style="width: 50px; height: 50px;" title="Google">
+                                <i class="bi bi-google"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary rounded-circle p-3" style="width: 50px; height: 50px;" title="Microsoft">
+                                <i class="bi bi-microsoft"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary rounded-circle p-3" style="width: 50px; height: 50px;" title="GitHub">
+                                <i class="bi bi-github"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Credentials Card -->
+                <div class="card-footer bg-transparent border-top-0 p-4">
+                    <div class="alert alert-info mb-0" role="alert">
+                        <h6 class="alert-heading mb-2">
+                            <i class="bi bi-info-circle me-2"></i>Demo Credentials
+                        </h6>
+                        <div class="small">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span><i class="bi bi-person-circle me-1"></i> Student:</span>
+                                <code class="text-primary">student@demo.com / demo123</code>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span><i class="bi bi-person-badge me-1"></i> Teacher:</span>
+                                <code class="text-primary">teacher@demo.com / demo123</code>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span><i class="bi bi-people me-1"></i> Parent:</span>
+                                <code class="text-primary">parent@demo.com / demo123</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="text-center mt-4 text-secondary small" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-shield-check me-1"></i>
+                Secured by enterprise-grade encryption
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-key me-2"></i>Reset Password
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-secondary mb-3">Enter your email address and we'll send you a link to reset your password.</p>
+                <form id="forgotPasswordForm">
+                    <div class="mb-3">
+                        <label for="resetEmail" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="resetEmail" placeholder="Enter your email" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="sendResetLink()">
+                    <i class="bi bi-send me-2"></i>Send Reset Link
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Role Selector (Optional) -->
+<div class="position-fixed bottom-0 end-0 m-4" data-aos="fade-left">
+    <div class="dropdown">
+        <button class="btn btn-primary rounded-circle p-3" style="width: 60px; height: 60px;" data-bs-toggle="dropdown" title="Quick Login">
+            <i class="bi bi-person-badge fs-4"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Quick Login As</h6></li>
+            <li><a class="dropdown-item" href="#" onclick="quickLogin('student@demo.com', 'demo123')">
+                <i class="bi bi-person-circle me-2"></i>Student
+            </a></li>
+            <li><a class="dropdown-item" href="#" onclick="quickLogin('teacher@demo.com', 'demo123')">
+                <i class="bi bi-person-badge me-2"></i>Teacher
+            </a></li>
+            <li><a class="dropdown-item" href="#" onclick="quickLogin('parent@demo.com', 'demo123')">
+                <i class="bi bi-people me-2"></i>Parent
+            </a></li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Password visibility toggle
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const icon = this.querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+
+    // Form validation and submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        let isValid = true;
+
+        // Email validation
+        if (!email.value || !isValidEmail(email.value)) {
+            email.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            email.classList.remove('is-invalid');
+        }
+
+        // Password validation
+        if (!password.value) {
+            password.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            password.classList.remove('is-invalid');
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+            return false;
+        }
+
+        // Show loading state
+        loginBtn.querySelector('.normal-state').classList.add('d-none');
+        loginBtn.querySelector('.loading-state').classList.remove('d-none');
+        loginBtn.disabled = true;
+    });
+
+    // Email validation helper
+    function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Quick login function
+    function quickLogin(email, password) {
+        document.getElementById('email').value = email;
+        document.getElementById('password').value = password;
+        document.getElementById('loginForm').submit();
+    }
+
+    // Forgot password handler
+    function sendResetLink() {
+        const email = document.getElementById('resetEmail').value;
+        
+        if (!email || !isValidEmail(email)) {
+            alert('Please enter a valid email address');
+            return;
+        }
+
+        // Show success message (you would implement actual API call here)
+        alert(`Password reset link sent to ${email}`);
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+        modal.hide();
+        
+        // Clear input
+        document.getElementById('resetEmail').value = '';
+    }
+
+    // Input validation on blur
+    document.getElementById('email').addEventListener('blur', function() {
+        if (this.value && !isValidEmail(this.value)) {
+            this.classList.add('is-invalid');
+        }
+    });
+
+    // Clear validation on input
+    document.getElementById('email').addEventListener('input', function() {
+        this.classList.remove('is-invalid');
+    });
+
+    document.getElementById('password').addEventListener('input', function() {
+        this.classList.remove('is-invalid');
+    });
+
+    // Add floating labels effect
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('.form-label')?.classList.add('text-primary');
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('.form-label')?.classList.remove('text-primary');
+        });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Ctrl+Enter to submit form
+        if (e.ctrlKey && e.key === 'Enter') {
+            document.getElementById('loginForm').submit();
+        }
+        
+        // Escape to clear form
+        if (e.key === 'Escape') {
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+    });
+
+    // Remember me functionality
+    if (localStorage.getItem('rememberedEmail')) {
+        document.getElementById('email').value = localStorage.getItem('rememberedEmail');
+        document.getElementById('rememberMe').checked = true;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function() {
+        if (document.getElementById('rememberMe').checked) {
+            localStorage.setItem('rememberedEmail', document.getElementById('email').value);
+        } else {
+            localStorage.removeItem('rememberedEmail');
+        }
+    });
+
+    // Animated background effect
+    const container = document.querySelector('.container-fluid');
+    if (container) {
+        container.addEventListener('mousemove', function(e) {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            const card = document.querySelector('.card');
+            if (card) {
+                card.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+    }
+
+    // Particle effect for background
+    function createParticles() {
+        const container = document.querySelector('.container-fluid');
+        if (!container) return;
+
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.cssText = `
+                position: absolute;
+                width: ${Math.random() * 3 + 1}px;
+                height: ${Math.random() * 3 + 1}px;
+                background: rgba(59, 130, 246, ${Math.random() * 0.2});
+                border-radius: 50%;
+                pointer-events: none;
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                animation: float ${Math.random() * 10 + 10}s linear infinite;
+                z-index: -1;
+            `;
+            container.appendChild(particle);
+        }
+    }
+
+    // Add floating animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(0) translateX(20px);
+            }
+            75% {
+                transform: translateY(20px) translateX(10px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-control-lg {
+            font-size: 1rem;
+            padding: 0.8rem 1rem;
+        }
+
+        .btn-outline-secondary {
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--hover-bg);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .dropdown-menu {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-item {
+            color: var(--text-secondary);
+        }
+
+        .dropdown-item:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+        }
+
+        .dropdown-header {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize particles (uncomment if desired)
+    // createParticles();
+
+    // Auto-fill animation on page load
+    window.addEventListener('load', function() {
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        
+        if (emailInput.value) {
+            emailInput.classList.add('is-valid');
+        }
+        
+        if (passwordInput.value) {
+            passwordInput.classList.add('is-valid');
+        }
+    });
+
+    // Debug info (remove in production)
+    console.log('✨ Login page enhanced with modern UI');
+</script>
+{% endblock %}

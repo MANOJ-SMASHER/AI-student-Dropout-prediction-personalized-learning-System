@@ -1,0 +1,327 @@
+<!-- templates/student/quiz.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="bi bi-pencil-square"></i> Daily Quiz</h2>
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-question-circle"></i> Answer the following questions</h5>
+                </div>
+                <div class="card-body">
+                    <div id="quiz-container">
+                        <form id="quizForm">
+                            <input type="hidden" id="student_id" value="{{ student_id }}">
+                            
+                            {% for question in questions %}
+                            <div class="card mb-3 question-card" data-question-id="{{ question[0] }}">
+                                <div class="card-header bg-light">
+                                    <strong>Question {{ loop.index }} of {{ questions|length }}</strong>
+                                    <span class="badge bg-info float-end">{{ question[2] }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="question-text">{{ question[3] }}</p>
+                                    
+                                    <div class="options-list">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" 
+                                                   name="question_{{ question[0] }}" 
+                                                   id="q{{ question[0] }}_a" value="A">
+                                            <label class="form-check-label" for="q{{ question[0] }}_a">
+                                                A. {{ question[4] }}
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" 
+                                                   name="question_{{ question[0] }}" 
+                                                   id="q{{ question[0] }}_b" value="B">
+                                            <label class="form-check-label" for="q{{ question[0] }}_b">
+                                                B. {{ question[5] }}
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" 
+                                                   name="question_{{ question[0] }}" 
+                                                   id="q{{ question[0] }}_c" value="C">
+                                            <label class="form-check-label" for="q{{ question[0] }}_c">
+                                                C. {{ question[6] }}
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" 
+                                                   name="question_{{ question[0] }}" 
+                                                   id="q{{ question[0] }}_d" value="D">
+                                            <label class="form-check-label" for="q{{ question[0] }}_d">
+                                                D. {{ question[7] }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            
+                            <div class="text-center mt-4">
+                                <button type="button" class="btn btn-success btn-lg" onclick="submitQuiz()">
+                                    <i class="bi bi-check-circle"></i> Submit Quiz
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div id="result-container" style="display: none;">
+                        <div class="text-center">
+                            <div class="display-1 mb-3">
+                                <i class="bi bi-trophy text-warning"></i>
+                            </div>
+                            <h3>Quiz Completed!</h3>
+                            <p class="lead">Your Score: <span id="score-display">0</span>%</p>
+                            <div class="progress mb-3" style="height: 30px;">
+                                <div id="score-progress" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <p id="score-message"></p>
+                            <button class="btn btn-primary" onclick="location.reload()">
+                                <i class="bi bi-arrow-repeat"></i> Take Another Quiz
+                            </button>
+                            <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+                                <i class="bi bi-house"></i> Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+let quizSubmitted = false;
+
+function submitQuiz() {
+    if (quizSubmitted) {
+        alert('Quiz already submitted!');
+        return;
+    }
+    
+    const questions = document.querySelectorAll('.question-card');
+    const answers = [];
+    let allAnswered = true;
+    
+    questions.forEach(question => {
+        const questionId = question.dataset.questionId;
+        const selected = document.querySelector(`input[name="question_${questionId}"]:checked`);
+        
+        if (!selected) {
+            allAnswered = false;
+            question.classList.add('border-danger');
+        } else {
+            question.classList.remove('border-danger');
+            answers.push({
+                question_id: questionId,
+                selected: selected.value
+            });
+        }
+    });
+    
+    if (!allAnswered) {
+        alert('Please answer all questions before submitting!');
+        return;
+    }
+    
+    if (answers.length === 0) {
+        alert('No answers to submit!');
+        return;
+    }
+    
+    quizSubmitted = true;
+    
+    // Show loading state
+    const submitBtn = document.querySelector('button[onclick="submitQuiz()"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Submitting...';
+    submitBtn.disabled = true;
+    
+    // Submit answers
+    fetch('/student/submit_quiz', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            student_id: document.getElementById('student_id').value,
+            answers: answers
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Hide quiz, show results
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('result-container').style.display = 'block';
+        
+        // Update score display
+        document.getElementById('score-display').textContent = data.score.toFixed(1);
+        document.getElementById('score-progress').style.width = data.score + '%';
+        
+        // Set message based on score
+        let message = '';
+        let messageClass = '';
+        
+        if (data.score >= 80) {
+            message = 'Excellent work! Keep it up! 🌟';
+            messageClass = 'text-success';
+        } else if (data.score >= 60) {
+            message = 'Good job! Practice makes perfect! 💪';
+            messageClass = 'text-info';
+        } else if (data.score >= 40) {
+            message = 'Fair attempt! Keep practicing! 📚';
+            messageClass = 'text-warning';
+        } else {
+            message = 'Need more practice. Don\'t give up! 🎯';
+            messageClass = 'text-danger';
+        }
+        
+        document.getElementById('score-message').innerHTML = `<strong class="${messageClass}">${message}</strong>`;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error submitting quiz. Please try again.');
+        quizSubmitted = false;
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
+// Add timer option (optional)
+let timeLeft = 600; // 10 minutes in seconds
+let timerInterval;
+
+function startTimer() {
+    timerInterval = setInterval(function() {
+        timeLeft--;
+        
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        
+        const timerDisplay = document.getElementById('timer');
+        if (timerDisplay) {
+            timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert('Time\'s up! Submitting your quiz...');
+            submitQuiz();
+        }
+    }, 1000);
+}
+
+// Add keyboard navigation (optional)
+document.addEventListener('keydown', function(e) {
+    if (e.key >= '1' && e.key <= '4') {
+        const activeQuestion = document.querySelector('.question-card:not(.border-success)');
+        if (activeQuestion) {
+            const options = activeQuestion.querySelectorAll('.form-check-input');
+            const index = parseInt(e.key) - 1;
+            if (options[index]) {
+                options[index].checked = true;
+            }
+        }
+    }
+});
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Start timer if enabled
+    // startTimer();
+    
+    // Add timer display if needed
+    const header = document.querySelector('.card-header');
+    if (header) {
+        const timerDiv = document.createElement('div');
+        timerDiv.className = 'float-end';
+        timerDiv.innerHTML = '<span class="badge bg-warning"><i class="bi bi-clock"></i> <span id="timer">10:00</span></span>';
+        header.appendChild(timerDiv);
+    }
+});
+</script>
+
+<style>
+.question-card {
+    transition: all 0.3s ease;
+}
+
+.question-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.question-card.border-danger {
+    border: 2px solid #dc3545 !important;
+    animation: shake 0.5s;
+}
+
+.question-card.border-success {
+    border: 2px solid #28a745 !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.form-check-input:checked {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.options-list {
+    padding-left: 20px;
+}
+
+#result-container {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.progress {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 1s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    .question-card {
+        margin-bottom: 15px;
+    }
+    
+    .form-check-label {
+        font-size: 0.9rem;
+    }
+}
+</style>
+{% endblock %}

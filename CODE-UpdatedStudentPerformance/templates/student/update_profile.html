@@ -1,0 +1,314 @@
+<!-- templates/student/update_profile.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Update Your Profile</h2>
+        <p class="text-muted">Please provide your academic and personal details</p>
+        <hr>
+    </div>
+</div>
+
+<form method="POST" id="profileForm">
+    <div class="row">
+        <!-- Personal Information -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" min="16" max="30" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="gender" class="form-label">Gender</label>
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="General">General</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="admission_type" class="form-label">Admission Type</label>
+                        <select class="form-select" id="admission_type" name="admission_type" required>
+                            <option value="">Select Type</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Management">Management</option>
+                            <option value="Scholarship">Scholarship</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="hometown" class="form-label">Hometown</label>
+                        <input type="text" class="form-control" id="hometown" name="hometown" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Academic Information -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-book"></i> Academic Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-select" id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="IT">Information Technology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="semester" class="form-label">Current Semester</label>
+                        <input type="number" class="form-control" id="semester" name="semester" min="1" max="8" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="attendance_percentage" class="form-label">Attendance Percentage</label>
+                        <input type="number" class="form-control" id="attendance_percentage" name="attendance_percentage" step="0.01" min="0" max="100" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="cgpa" class="form-label">CGPA (out of 10)</label>
+                        <input type="number" class="form-control" id="cgpa" name="cgpa" step="0.01" min="0" max="10" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="internal_marks" class="form-label">Internal Assessment Marks</label>
+                        <input type="number" class="form-control" id="internal_marks" name="internal_marks" step="0.01" min="0" max="100" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="backlogs" class="form-label">Number of Backlogs</label>
+                        <input type="number" class="form-control" id="backlogs" name="backlogs" min="0" max="10" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="previous_academic_score" class="form-label">Previous Academic Score (%)</label>
+                        <input type="number" class="form-control" id="previous_academic_score" name="previous_academic_score" step="0.01" min="0" max="100" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Socio-economic Information -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-cash"></i> Socio-economic Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="family_income" class="form-label">Annual Family Income (₹)</label>
+                        <input type="number" class="form-control" id="family_income" name="family_income" step="1000" min="0" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="parent_education" class="form-label">Highest Parent Education</label>
+                        <select class="form-select" id="parent_education" name="parent_education" required>
+                            <option value="">Select Education</option>
+                            <option value="High School">High School</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="scholarship_status" class="form-label">Scholarship Status</label>
+                        <select class="form-select" id="scholarship_status" name="scholarship_status" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="part_time_job" class="form-label">Part-time Job</label>
+                        <select class="form-select" id="part_time_job" name="part_time_job" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="internet_access" class="form-label">Internet Access Quality</label>
+                        <select class="form-select" id="internet_access" name="internet_access" required>
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Behavioral & Mental Health -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="bi bi-heart"></i> Behavioral & Mental Health</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="study_hours_per_day" class="form-label">Study Hours per Day</label>
+                        <input type="number" class="form-control" id="study_hours_per_day" name="study_hours_per_day" step="0.5" min="0" max="12" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="extracurricular_participation" class="form-label">Extracurricular Participation</label>
+                        <select class="form-select" id="extracurricular_participation" name="extracurricular_participation" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="library_usage" class="form-label">Library Usage</label>
+                        <select class="form-select" id="library_usage" name="library_usage" required>
+                            <option value="Frequent">Frequent</option>
+                            <option value="Occasional">Occasional</option>
+                            <option value="Rare">Rare</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="class_participation" class="form-label">Class Participation</label>
+                        <select class="form-select" id="class_participation" name="class_participation" required>
+                            <option value="Active">Active</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="counseling_sessions" class="form-label">Number of Counseling Sessions</label>
+                        <input type="number" class="form-control" id="counseling_sessions" name="counseling_sessions" min="0" max="20" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="stress_level" class="form-label">Stress Level</label>
+                        <select class="form-select" id="stress_level" name="stress_level" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="motivation_level" class="form-label">Motivation Level</label>
+                        <select class="form-select" id="motivation_level" name="motivation_level" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="peer_support" class="form-label">Peer Support</label>
+                        <select class="form-select" id="peer_support" name="peer_support" required>
+                            <option value="Strong">Strong</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Weak">Weak</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="mental_health_support" class="form-label">Mental Health Support Access</label>
+                        <select class="form-select" id="mental_health_support" name="mental_health_support" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Save Profile
+                        </button>
+                        <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% block scripts %}
+<script>
+// Auto-save functionality
+let formChanged = false;
+
+document.getElementById('profileForm').addEventListener('change', function() {
+    formChanged = true;
+});
+
+window.addEventListener('beforeunload', function(e) {
+    if (formChanged) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+    }
+});
+
+// Form validation
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    const cgpa = parseFloat(document.getElementById('cgpa').value);
+    const attendance = parseFloat(document.getElementById('attendance_percentage').value);
+    const studyHours = parseFloat(document.getElementById('study_hours_per_day').value);
+    
+    if (cgpa > 10) {
+        e.preventDefault();
+        alert('CGPA cannot be greater than 10');
+    }
+    
+    if (attendance > 100) {
+        e.preventDefault();
+        alert('Attendance percentage cannot be greater than 100');
+    }
+    
+    if (studyHours > 12) {
+        e.preventDefault();
+        alert('Study hours cannot be greater than 12');
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

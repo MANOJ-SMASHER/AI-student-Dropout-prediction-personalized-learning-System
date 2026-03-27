@@ -1,0 +1,1248 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Home - AI-Powered Student Performance Monitoring{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="row min-vh-100 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+            <h1 class="display-3 fw-bold mb-4">
+                <span class="text-gradient">AI-Powered</span><br>
+                Student Performance Monitoring
+            </h1>
+            <p class="lead text-secondary mb-4" style="font-size: 1.3rem;">
+                Early identification of academic risk and personalized support for students using advanced machine learning algorithms.
+            </p>
+            
+            <div class="d-flex gap-3 mb-5">
+                <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Get Started
+                </a>
+                <a href="#features" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="bi bi-play-circle me-2"></i>Learn More
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card p-3">
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Prediction Accuracy</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-3">
+                        <div class="stat-value">1000+</div>
+                        <div class="stat-label">Students Tracked</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card p-3">
+                        <div class="stat-value">50%</div>
+                        <div class="stat-label">Risk Reduction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="position-relative">
+                <!-- Animated Dashboard Preview -->
+                <div class="card border-gradient">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="stat-icon me-3">
+                                
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Live Risk Monitoring</h5>
+                                <p class="text-secondary mb-0">Real-time AI analysis</p>
+                            </div>
+                        </div>
+
+                        <!-- Animated Graph -->
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="heroChart"></canvas>
+                        </div>
+
+                        <!-- Risk Levels -->
+                        <div class="row mt-4">
+                            <div class="col-4 text-center">
+                                <div class="risk-low p-2">
+                                    <i class="bi bi-emoji-smile"></i>
+                                    <div class="small">Low Risk</div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="risk-medium p-2">
+                                    <i class="bi bi-emoji-neutral"></i>
+                                    <div class="small">Medium Risk</div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="risk-high p-2">
+                                    <i class="bi bi-emoji-frown"></i>
+                                    <div class="small">High Risk</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Elements -->
+                <div class="position-absolute top-0 start-0 translate-middle">
+                    <div class="stat-card p-3" style="transform: rotate(-5deg);">
+                        <i class="bi bi-shield-check text-gradient"></i>
+                        <small>AI Protected</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="row my-5 py-5">
+        <div class="col-12 text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">
+                <span class="text-gradient">Three Integrated Portals</span>
+            </h2>
+            <p class="lead text-secondary">
+                Complete ecosystem for students, teachers, and parents
+            </p>
+        </div>
+
+        <!-- Student Portal Card -->
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 hover-scale">
+                <div class="card-body text-center p-4">
+                    <div class="stat-icon mx-auto mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person-circle" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Student Portal</h3>
+                    <p class="text-secondary mb-4">
+                        Personalized study schedules, real-time risk tracking, and adaptive quizzes
+                    </p>
+                    
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Risk Score Monitoring
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            AI Study Plans
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Subject-wise Quizzes
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Performance Analytics
+                        </li>
+                    </ul>
+
+                    <a href="{{ url_for('login') }}?role=student" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Student Login
+                    </a>
+                </div>
+                
+                <!-- Feature Badge -->
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-primary">Most Used</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Portal Card -->
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 hover-scale border-gradient">
+                <div class="card-body text-center p-4">
+                    <div class="stat-icon mx-auto mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person-badge" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Teacher Portal</h3>
+                    <p class="text-secondary mb-4">
+                        Real-time dashboards, automated alerts, and intervention tools
+                    </p>
+                    
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Live Student Monitoring
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Automated Risk Alerts
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Schedule Meetings
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Generate Reports
+                        </li>
+                    </ul>
+
+                    <a href="{{ url_for('login') }}?role=teacher" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Teacher Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Portal Card -->
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100 hover-scale">
+                <div class="card-body text-center p-4">
+                    <div class="stat-icon mx-auto mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-people" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Parent Portal</h3>
+                    <p class="text-secondary mb-4">
+                        Transparent progress tracking and monthly performance reports
+                    </p>
+                    
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Child Progress Tracking
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Monthly Email Reports
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Real-time Updates
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Performance Insights
+                        </li>
+                    </ul>
+
+                    <a href="{{ url_for('login') }}?role=parent" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Parent Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row my-5 py-5">
+        <div class="col-12 text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">
+                <span class="text-gradient">How It Works</span>
+            </h2>
+            <p class="lead text-secondary">
+                Simple 4-step process for academic success
+            </p>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <div class="stat-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold text-gradient">1</span>
+                    </div>
+                    <h4>Student Login</h4>
+                    <p class="text-secondary">Secure authentication and profile setup with academic details</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <div class="stat-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold text-gradient">2</span>
+                    </div>
+                    <h4>AI Analysis</h4>
+                    <p class="text-secondary">Real-time data processing and risk prediction using ML</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <div class="stat-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold text-gradient">3</span>
+                    </div>
+                    <h4>Teacher Alerts</h4>
+                    <p class="text-secondary">Automated notifications for at-risk students</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <div class="stat-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold text-gradient">4</span>
+                    </div>
+                    <h4>Parent Reports</h4>
+                    <p class="text-secondary">Monthly performance summaries via email</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Features Section -->
+    <div class="row my-5 py-5">
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="card border-gradient h-100">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">
+                        <i class="bi bi-cpu text-gradient me-2"></i>
+                        AI-Powered Features
+                    </h3>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-shield"></i>
+                        </div>
+                        <div>
+                            <h5>Risk Prediction</h5>
+                            <p class="text-secondary">Multiple ML algorithms including Random Forest, XGBoost, and Logistic Regression</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h5>Personalized Study Plans</h5>
+                            <p class="text-secondary">K-means clustering and rule-based recommendations</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                           
+                        </div>
+                        <div>
+                            <h5>Performance Analytics</h5>
+                            <p class="text-secondary">Time series analysis and trend detection</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <h5>Anomaly Detection</h5>
+                            <p class="text-secondary">Isolation Forest for behavior monitoring</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">
+                        <i class="bi bi-graph-up text-gradient me-2"></i>
+                        Live Demo Preview
+                    </h3>
+                    
+                    <!-- Sample Dashboard Preview -->
+                    <div class="bg-dark p-3 rounded-3 mb-3">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="badge bg-danger">High Risk: 3</span>
+                            <span class="badge bg-warning">Medium Risk: 7</span>
+                            <span class="badge bg-success">Low Risk: 15</span>
+                        </div>
+                        
+                        <div class="chart-container" style="height: 200px;">
+                            <canvas id="demoChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Sample Notifications -->
+                    <div class="list-group list-group-flush bg-transparent">
+                        <div class="list-group-item bg-transparent">
+                            <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+                            <span class="text-secondary">Risk alert: 2 students need attention</span>
+                        </div>
+                        <div class="list-group-item bg-transparent">
+                            <i class="bi bi-calendar-check text-success me-2"></i>
+                            <span class="text-secondary">3 meetings scheduled today</span>
+                        </div>
+                        <div class="list-group-item bg-transparent">
+                            <i class="bi bi-file-text text-info me-2"></i>
+                            <span class="text-secondary">Monthly reports generated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="row my-5 py-5">
+        <div class="col-12 text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">
+                <span class="text-gradient">Trusted by Educators</span>
+            </h2>
+        </div>
+
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex mb-3">
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary mb-3">
+                        "This system has revolutionized how we identify at-risk students. Early intervention is now possible."
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Dr. Sarah Johnson</h6>
+                            <small class="text-secondary">Principal, City College</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex mb-3">
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary mb-3">
+                        "The AI-powered study plans have significantly improved student performance in my classes."
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Prof. Michael Chen</h6>
+                            <small class="text-secondary">Computer Science Dept.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex mb-3">
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning me-1"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary mb-3">
+                        "As a parent, I love the monthly reports. It keeps me informed about my child's progress."
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Lisa Rodriguez</h6>
+                            <small class="text-secondary">Parent</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row my-5 py-5">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-center p-5" data-aos="zoom-in">
+                <div class="card-body">
+                    <h2 class="display-5 fw-bold mb-4 text-white">
+                        Ready to Transform Education?
+                    </h2>
+                    <p class="lead mb-5 text-white opacity-75">
+                        Join thousands of institutions using AI to prevent student dropouts
+                    </p>
+                    
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('signup') }}" class="btn btn-light btn-lg px-5 py-3">
+                            <i class="bi bi-rocket-takeoff me-2"></i>
+                            Get Started Now
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg px-5 py-3">
+                            <i class="bi bi-play-circle me-2"></i>
+                            Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partners/Trust Badges -->
+    <div class="row my-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-center gap-5 opacity-50">
+                <i class="bi bi-microsoft display-4"></i>
+                <i class="bi bi-google display-4"></i>
+                <i class="bi bi-apple display-4"></i>
+                <i class="bi bi-amazon display-4"></i>
+                <i class="bi bi-meta display-4"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hero Chart Animation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hero Chart
+        const heroCtx = document.getElementById('heroChart')?.getContext('2d');
+        if (heroCtx) {
+            new Chart(heroCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [
+                        {
+                            label: 'Performance',
+                            data: [65, 70, 68, 72, 75, 82],
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Risk Score',
+                            data: [45, 40, 38, 35, 32, 28],
+                            borderColor: '#EF4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Demo Chart
+                // Demo Chart
+        const demoCtx = document.getElementById('demoChart')?.getContext('2d');
+        if (demoCtx) {
+            new Chart(demoCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Class A', 'Class B', 'Class C', 'Class D'],
+                    datasets: [
+                        {
+                            label: 'High Risk',
+                            data: [3, 5, 2, 4],
+                            backgroundColor: '#EF4444',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Medium Risk',
+                            data: [7, 6, 8, 5],
+                            backgroundColor: '#F59E0B',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Low Risk',
+                            data: [15, 14, 16, 18],
+                            backgroundColor: '#10B981',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#9CA3AF',
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                stepSize: 5
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Animated counter for stats
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + (element.dataset.suffix || '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    element.textContent = end + (element.dataset.suffix || '');
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Initialize counters when they come into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const endValue = parseInt(counter.getAttribute('data-target') || counter.textContent);
+                    animateCounter(counter, 0, endValue, 2000);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all stat values
+        document.querySelectorAll('.stat-value').forEach(counter => {
+            const value = parseInt(counter.textContent);
+            counter.setAttribute('data-target', value);
+            counter.textContent = '0';
+            counterObserver.observe(counter);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on hover for cards
+        document.querySelectorAll('.hover-scale').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        // Typing animation for hero text
+        const heroText = document.querySelector('.display-3 .text-gradient');
+        if (heroText) {
+            const text = heroText.textContent;
+            heroText.textContent = '';
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < text.length) {
+                    heroText.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            // Start typing animation after a short delay
+            setTimeout(typeWriter, 500);
+        }
+
+        // Particle effect background (optional)
+        function createParticles() {
+            const container = document.querySelector('.position-relative');
+            if (!container) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 5 + 2}px;
+                    height: ${Math.random() * 5 + 2}px;
+                    background: rgba(59, 130, 246, ${Math.random() * 0.3});
+                    border-radius: 50%;
+                    pointer-events: none;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: float ${Math.random() * 10 + 10}s linear infinite;
+                    opacity: ${Math.random() * 0.5};
+                `;
+                container.appendChild(particle);
+            }
+        }
+
+        // Add floating animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% {
+                    transform: translateY(0) translateX(0);
+                }
+                25% {
+                    transform: translateY(-20px) translateX(10px);
+                }
+                50% {
+                    transform: translateY(0) translateX(20px);
+                }
+                75% {
+                    transform: translateY(20px) translateX(10px);
+                }
+                100% {
+                    transform: translateY(0) translateX(0);
+                }
+            }
+            
+            @keyframes pulse {
+                0%, 100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.5;
+                }
+            }
+            
+            @keyframes slideInFromLeft {
+                0% {
+                    transform: translateX(-100px);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideInFromRight {
+                0% {
+                    transform: translateX(100px);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideInFromBottom {
+                0% {
+                    transform: translateY(100px);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+            
+            .animate-slide-left {
+                animation: slideInFromLeft 1s ease-out;
+            }
+            
+            .animate-slide-right {
+                animation: slideInFromRight 1s ease-out;
+            }
+            
+            .animate-slide-up {
+                animation: slideInFromBottom 1s ease-out;
+            }
+            
+            .pulse {
+                animation: pulse 2s ease-in-out infinite;
+            }
+            
+            .hover-glow:hover {
+                box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+            }
+            
+            .gradient-border {
+                position: relative;
+                border: double 1px transparent;
+                border-radius: 20px;
+                background-image: linear-gradient(var(--card-bg), var(--card-bg)), 
+                                  linear-gradient(135deg, #3B82F6, #8B5CF6);
+                background-origin: border-box;
+                background-clip: padding-box, border-box;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Optional: create particles (uncomment if desired)
+        // createParticles();
+
+        // Add intersection observer for fade-in animations
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .stat-card').forEach(el => {
+            fadeObserver.observe(el);
+        });
+
+        // Dynamic gradient background on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.min-vh-100');
+            if (hero) {
+                const opacity = Math.min(scrolled / 500, 0.5);
+                hero.style.background = `linear-gradient(135deg, rgba(11, 18, 32, ${1 - opacity}), rgba(26, 35, 50, ${1 - opacity}))`;
+            }
+        });
+
+        // Hover effect for feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.querySelector('.stat-icon').style.transform = 'scale(1.1) rotate(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('.stat-icon').style.transform = 'scale(1) rotate(0)';
+            });
+        });
+
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Dynamic year in footer
+        const yearElement = document.querySelector('.footer small');
+        if (yearElement) {
+            const currentYear = new Date().getFullYear();
+            yearElement.innerHTML = yearElement.innerHTML.replace('2026', currentYear);
+        }
+
+        // Add loading animation for buttons
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.href && !this.href.includes('#')) {
+                    e.preventDefault();
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Loading...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        window.location.href = this.href;
+                    }, 500);
+                }
+            });
+        });
+
+        // Mobile menu enhancements
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        if (navbarToggler && navbarCollapse) {
+            navbarToggler.addEventListener('click', () => {
+                navbarCollapse.classList.toggle('show');
+            });
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse?.classList.contains('show')) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+
+        // Add ripple effect to buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                background: rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                pointer-events: none;
+                transform: scale(0);
+                animation: ripple 0.6s ease-out;
+                left: ${x}px;
+                top: ${y}px;
+            `;
+            
+            button.style.position = 'relative';
+            button.style.overflow = 'hidden';
+            button.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // Add ripple animation keyframes
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        // Apply ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', createRipple);
+        });
+
+        // Add scroll-to-top button
+        const scrollTopBtn = document.createElement('button');
+        scrollTopBtn.className = 'btn btn-primary rounded-circle position-fixed';
+        scrollTopBtn.style.cssText = `
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        `;
+        scrollTopBtn.innerHTML = '<i class="bi bi-arrow-up"></i>';
+        document.body.appendChild(scrollTopBtn);
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.style.display = 'block';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        });
+
+        console.log('✨ Enhanced UI animations and interactions loaded successfully!');
+    });
+</script>
+
+<!-- Additional CSS for enhanced animations -->
+<style>
+    /* Loading skeleton animation */
+    .skeleton {
+        background: linear-gradient(
+            90deg,
+            var(--card-bg) 25%,
+            var(--hover-bg) 50%,
+            var(--card-bg) 75%
+        );
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    /* Glow effect */
+    .glow {
+        animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+        }
+    }
+
+    /* Text shimmer effect */
+    .text-shimmer {
+        background: linear-gradient(
+            90deg,
+            var(--text-primary) 0%,
+            var(--accent-blue) 50%,
+            var(--text-primary) 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+        to {
+            background-position: 200% center;
+        }
+    }
+
+    /* Card stack effect */
+    .card-stack {
+        position: relative;
+    }
+
+    .card-stack::before,
+    .card-stack::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .card-stack::before {
+        top: -5px;
+        left: -5px;
+        z-index: -1;
+        opacity: 0.5;
+    }
+
+    .card-stack::after {
+        top: -10px;
+        left: -10px;
+        z-index: -2;
+        opacity: 0.3;
+    }
+
+    .card-stack:hover::before {
+        top: -8px;
+        left: -8px;
+    }
+
+    .card-stack:hover::after {
+        top: -15px;
+        left: -15px;
+    }
+
+    /* Confetti animation for success */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: var(--accent-blue);
+        animation: confetti 3s ease-out forwards;
+    }
+
+    @keyframes confetti {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* Magnetic effect for buttons */
+    .magnetic {
+        transition: transform 0.2s ease;
+    }
+
+    /* Responsive font sizes */
+    @media (max-width: 768px) {
+        .display-3 {
+            font-size: 2.5rem;
+        }
+        
+        .display-5 {
+            font-size: 2rem;
+        }
+        
+        .lead {
+            font-size: 1rem;
+        }
+        
+        .btn-lg {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+
+    /* Dark mode optimizations */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            color-scheme: dark;
+        }
+    }
+
+    /* Print styles */
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        
+        .card {
+            break-inside: avoid;
+            box-shadow: none;
+            border: 1px solid #000;
+        }
+    }
+
+    /* Reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* Custom scrollbar for webkit browsers */
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--secondary-dark);
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 6px;
+        border: 2px solid var(--secondary-dark);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-blue);
+    }
+
+    /* Firefox scrollbar */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) var(--secondary-dark);
+    }
+
+    /* Selection color */
+    ::selection {
+        background: var(--accent-blue);
+        color: white;
+    }
+
+    /* Focus outline */
+    :focus {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+    }
+
+    :focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+    }
+</style>
+{% endblock %}

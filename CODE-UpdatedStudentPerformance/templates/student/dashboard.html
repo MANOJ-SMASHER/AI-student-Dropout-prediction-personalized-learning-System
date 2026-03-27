@@ -1,0 +1,541 @@
+<!-- templates/student/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header with Navigation -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2><i class="bi bi-speedometer2"></i> Student Dashboard</h2>
+                    <p class="text-muted">Welcome back, {{ session.name }}!</p>
+                </div>
+                <div>
+                    <span class="badge bg-primary me-2">
+                        <i class="bi bi-calendar"></i> {{ now().strftime('%B %d, %Y') }}
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Navigation Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <a href="{{ url_for('student_dashboard') }}" class="text-decoration-none">
+                <div class="card text-white bg-primary">
+                    <div class="card-body text-center">
+                        <i class="bi bi-speedometer2 display-4"></i>
+                        <h5 class="mt-2">Dashboard</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{{ url_for('update_profile') }}" class="text-decoration-none">
+                <div class="card text-white bg-success">
+                    <div class="card-body text-center">
+                        <i class="bi bi-pencil-square display-4"></i>
+                        <h5 class="mt-2">Update Profile</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{{ url_for('quiz') }}" class="text-decoration-none">
+                <div class="card text-white bg-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-question-circle display-4"></i>
+                        <h5 class="mt-2">Take Quiz</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{{ url_for('view_study_schedule') }}" class="text-decoration-none">
+                <div class="card text-white bg-info">
+                    <div class="card-body text-center">
+                        <i class="bi bi-calendar-week display-4"></i>
+                        <h5 class="mt-2">Study Schedule</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Second Row of Navigation -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <a href="{{ url_for('risk_analysis') }}" class="text-decoration-none">
+                <div class="card text-white bg-danger">
+                    <div class="card-body text-center">
+                        <i class="bi bi-graph-up display-4"></i>
+                        <h5 class="mt-2">Risk Analysis</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-trophy display-4"></i>
+                    {% if rank_info %}
+                    <h5 class="mt-2">Rank: #{{ rank_info.rank }}/{{ rank_info.total }}</h5>
+                    <small>Top {{ "%.1f"|format(rank_info.percentile) }}%</small>
+                    {% else %}
+                    <h5 class="mt-2">Rank: N/A</h5>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-star display-4"></i>
+                    <h5 class="mt-2">Learning Pattern</h5>
+                    <small>{{ pattern if pattern else 'Analyzing...' }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-shield-shaded 
+                        {% if student and student[31] %}
+                            {% if student[31]|float < 30 %}risk-low
+                            {% elif student[31]|float < 60 %}risk-medium
+                            {% else %}risk-high{% endif %}
+                        {% endif %}" style="font-size: 2.5rem;">
+                    </i>
+                    <h3 class="mt-2">
+                        {% if student and student[31] %}
+                            {{ "%.1f"|format(student[31]|float) }}%
+                        {% else %}
+                            0.0%
+                        {% endif %}
+                    </h3>
+                    <p class="text-muted mb-0">Risk Score</p>
+                    <span class="badge 
+                        {% if student and student[32] == 'Low' %}bg-success
+                        {% elif student and student[32] == 'Medium' %}bg-warning
+                        {% elif student and student[32] == 'High' %}bg-danger
+                        {% else %}bg-secondary{% endif %}">
+                        {{ student[32] if student and student[32] else 'Unknown' }} Risk
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-trophy text-warning" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-2">
+                        {% if student and student[13] %}
+                            {% if student[13]|float > 10 %}
+                                {{ "%.2f"|format(student[13]|float / 10) }}
+                            {% else %}
+                                {{ "%.2f"|format(student[13]|float) }}
+                            {% endif %}
+                        {% else %}
+                            0.00
+                        {% endif %}
+                    </h3>
+                    <p class="text-muted mb-0">Current CGPA</p>
+                    <small class="text-muted">out of 10.0</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-check text-success" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-2">
+                        {% if student and student[12] %}
+                            {% if student[12]|float > 100 %}
+                                {{ "%.1f"|format(student[12]|float / 10) }}%
+                            {% else %}
+                                {{ "%.1f"|format(student[12]|float) }}%
+                            {% endif %}
+                        {% else %}
+                            0.0%
+                        {% endif %}
+                    </h3>
+                    <p class="text-muted mb-0">Attendance</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-exclamation-circle text-danger" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-2">
+                        {% if student and student[15] %}
+                            {{ student[15] }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </h3>
+                    <p class="text-muted mb-0">Backlogs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Quiz Performance Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="quizChart" style="max-height: 300px;"></canvas>
+                    {% if not recent_quizzes %}
+                    <p class="text-muted text-center mt-3">No quiz data available. Take your first quiz!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-activity"></i> Risk Score Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="riskChart" style="max-height: 300px;"></canvas>
+                    {% if not risk_history %}
+                    <p class="text-muted text-center mt-3">No risk history available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Schedule and Recent Quizzes -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Today's Study Schedule</h5>
+                </div>
+                <div class="card-body">
+                    {% if today_schedule %}
+                    <div class="list-group">
+                        {% for task in today_schedule %}
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ task[3] }}</h6>
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock"></i> {{ task[4] }} - {{ task[5] }}
+                                    </small>
+                                    <p class="mb-0 text-info">{{ task[6] }}</p>
+                                </div>
+                                <div>
+                                    <span class="badge {% if task[7] %}bg-success{% else %}bg-warning{% endif %}">
+                                        {% if task[7] %}Completed{% else %}Pending{% endif %}
+                                    </span>
+                                    {% if not task[7] %}
+                                    <button class="btn btn-sm btn-success ms-2" onclick="completeTask({{ task[0] }})">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        <i class="bi bi-info-circle"></i> No study tasks scheduled for today.
+                        <br>
+                        <a href="{{ url_for('view_study_schedule') }}" class="btn btn-sm btn-primary mt-2">
+                            View Full Schedule
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Quiz Scores</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_quizzes %}
+                    <div class="list-group">
+                        {% for quiz in recent_quizzes %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ quiz[3] if quiz[3] else 'General' }}</h6>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar"></i> {{ quiz[2] if quiz[2] else 'N/A' }}
+                                    </small>
+                                </div>
+                                <div>
+                                    <span class="badge 
+                                        {% if quiz[4]|float >= 80 %}bg-success
+                                        {% elif quiz[4]|float >= 60 %}bg-info
+                                        {% elif quiz[4]|float >= 40 %}bg-warning
+                                        {% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(quiz[4]|float if quiz[4] else 0) }}%
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('quiz') }}" class="btn btn-primary btn-sm">
+                            Take New Quiz
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        <i class="bi bi-info-circle"></i> No quizzes taken yet.
+                        <br>
+                        <a href="{{ url_for('quiz') }}" class="btn btn-primary btn-sm mt-2">
+                            Take Your First Quiz
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Tips -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Quick Tips</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span>Complete daily quizzes to track progress</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span>Follow your study schedule regularly</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span>Check risk analysis for improvement areas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Quiz Performance Chart
+{% if recent_quizzes %}
+const quizCtx = document.getElementById('quizChart').getContext('2d');
+new Chart(quizCtx, {
+    type: 'line',
+    data: {
+        labels: [{% for quiz in recent_quizzes %}'{{ quiz[2][:10] if quiz[2] else "N/A" }}',{% endfor %}],
+        datasets: [{
+            label: 'Quiz Score (%)',
+            data: [{% for quiz in recent_quizzes %}{{ quiz[4]|float if quiz[4] else 0 }},{% endfor %}],
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Score (%)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom'
+            }
+        }
+    }
+});
+{% endif %}
+
+// Risk Trend Chart
+{% if risk_history %}
+const riskCtx = document.getElementById('riskChart').getContext('2d');
+new Chart(riskCtx, {
+    type: 'line',
+    data: {
+        labels: [{% for risk in risk_history %}'{{ risk[1][:10] if risk[1] else "N/A" }}',{% endfor %}],
+        datasets: [{
+            label: 'Risk Score',
+            data: [{% for risk in risk_history %}{{ risk[0]|float if risk[0] else 0 }},{% endfor %}],
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Risk Score'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom'
+            }
+        }
+    }
+});
+{% endif %}
+
+// Complete task function
+function completeTask(taskId) {
+    fetch('/student/complete_task/' + taskId, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error completing task');
+    });
+}
+
+// Auto-refresh data every 5 minutes
+setTimeout(function() {
+    location.reload();
+}, 300000);
+</script>
+
+<style>
+.stat-card {
+    transition: transform 0.3s;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.risk-low {
+    color: #28a745;
+}
+
+.risk-medium {
+    color: #ffc107;
+}
+
+.risk-high {
+    color: #dc3545;
+}
+
+.card {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+.nav-card {
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.nav-card:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stat-card {
+        margin-bottom: 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Animation for risk badges */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.badge.bg-danger {
+    animation: pulse 2s infinite;
+}
+
+/* Chart container */
+canvas {
+    max-height: 300px;
+    width: 100% !important;
+}
+</style>
+{% endblock %}

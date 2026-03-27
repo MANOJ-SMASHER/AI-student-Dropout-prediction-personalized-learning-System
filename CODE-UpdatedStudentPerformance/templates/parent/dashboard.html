@@ -1,0 +1,1138 @@
+<!-- templates/parent/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <!-- Page Header with Gradient Background -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="modern-header bg-gradient-primary p-4 rounded-4 shadow-lg">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="text-white">
+                        <h1 class="display-5 fw-bold mb-2">
+                            <i class="bi bi-person-badge me-2"></i>Parent Dashboard
+                        </h1>
+                        <p class="lead mb-0 opacity-90">
+                            <i class="bi bi-emoji-smile me-2"></i>Welcome back, {{ session.name }}!
+                        </p>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div class="glass-card px-4 py-2 rounded-3">
+                            <i class="bi bi-calendar3 text-white me-2"></i>
+                            <span class="text-white fw-semibold">{{ now().strftime('%B %d, %Y') }}</span>
+                        </div>
+                        <a href="{{ url_for('logout') }}" class="btn btn-light btn-lg rounded-3 px-4">
+                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if student %}
+    <!-- Student Profile Card with Glassmorphism -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 bg-gradient-modern rounded-4 shadow-lg overflow-hidden">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-2 col-md-3 text-center">
+                            <div class="avatar-circle mx-auto mb-3 mb-md-0">
+                                <i class="bi bi-person-circle avatar-icon"></i>
+                            </div>
+                        </div>
+                        <div class="col-lg-10 col-md-9">
+                            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                                <h2 class="display-6 fw-bold text-white mb-0">{{ student.name }}</h2>
+                                <span class="modern-badge bg-neon-blue">
+                                    <i class="bi bi-pin-fill me-1"></i>ID: {{ student.student_id }}
+                                </span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3 mb-3">
+                                <span class="modern-tag bg-neon-purple">
+                                    <i class="bi bi-building me-1"></i>{{ student.department }}
+                                </span>
+                                <span class="modern-tag bg-neon-teal">
+                                    <i class="bi bi-book me-1"></i>Semester {{ student.semester }}
+                                </span>
+                                <span class="modern-tag bg-neon-pink">
+                                    <i class="bi bi-envelope me-1"></i>{{ student.email if student.email else 'Email not available' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Grid with Hover Effects -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+            <div class="action-card bg-gradient-orange rounded-4 p-4 text-center">
+                <div class="action-icon mb-3">
+                    <i class="bi bi-file-text"></i>
+                </div>
+                <h5 class="text-white mb-3">Progress Report</h5>
+                <button onclick="requestReport()" class="btn btn-light w-100 rounded-3">
+                    <i class="bi bi-send me-2"></i>Request Now
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="action-card bg-gradient-blue rounded-4 p-4 text-center">
+                <div class="action-icon mb-3">
+                    <i class="bi bi-calendar-plus"></i>
+                </div>
+                <h5 class="text-white mb-3">Schedule Meeting</h5>
+                <button onclick="scheduleMeeting()" class="btn btn-light w-100 rounded-3">
+                    <i class="bi bi-clock me-2"></i>Schedule
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="action-card bg-gradient-green rounded-4 p-4 text-center">
+                <div class="action-icon mb-3">
+                    <i class="bi bi-eye"></i>
+                </div>
+                <h5 class="text-white mb-3">View Details</h5>
+                <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn btn-light w-100 rounded-3">
+                    <i class="bi bi-arrow-right me-2"></i>View
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="action-card bg-gradient-purple rounded-4 p-4 text-center">
+                <div class="action-icon mb-3">
+                    <i class="bi bi-download"></i>
+                </div>
+                <h5 class="text-white mb-3">Download Report</h5>
+                <button onclick="downloadReport()" class="btn btn-light w-100 rounded-3">
+                    <i class="bi bi-file-earmark-arrow-down me-2"></i>Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards with Modern Design -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-lg-6">
+            <div class="kpi-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="kpi-icon bg-soft-gold me-3">
+                        <i class="bi bi-trophy-fill text-gold"></i>
+                    </div>
+                    <div>
+                        <span class="text-muted small text-uppercase">CGPA</span>
+                        <h3 class="mb-0 fw-bold">
+                            {% if student.cgpa %}
+                                {% if student.cgpa|float > 10 %}
+                                    {{ "%.2f"|format(student.cgpa|float / 10) }}
+                                {% else %}
+                                    {{ "%.2f"|format(student.cgpa|float) }}
+                                {% endif %}
+                            {% else %}
+                                0.00
+                            {% endif %}
+                        </h3>
+                    </div>
+                </div>
+                <div class="progress modern-progress">
+                    <div class="progress-bar bg-gold" style="width: {{ (student.cgpa|float if student.cgpa else 0) * 10 }}%"></div>
+                </div>
+                <small class="text-muted mt-2 d-block">out of 10.0</small>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-lg-6">
+            <div class="kpi-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="kpi-icon bg-soft-green me-3">
+                        <i class="bi bi-calendar-check-fill text-green"></i>
+                    </div>
+                    <div>
+                        <span class="text-muted small text-uppercase">Attendance</span>
+                        <h3 class="mb-0 fw-bold">
+                            {% if student.attendance %}
+                                {% if student.attendance|float > 100 %}
+                                    {{ "%.1f"|format(student.attendance|float / 10) }}%
+                                {% else %}
+                                    {{ "%.1f"|format(student.attendance|float) }}%
+                                {% endif %}
+                            {% else %}
+                                0.0%
+                            {% endif %}
+                        </h3>
+                    </div>
+                </div>
+                <div class="progress modern-progress">
+                    <div class="progress-bar bg-green" style="width: {{ student.attendance|float if student.attendance else 0 }}%"></div>
+                </div>
+                <small class="text-muted mt-2 d-block">minimum 75% required</small>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-lg-6">
+            <div class="kpi-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="kpi-icon bg-soft-{{ 'red' if student.risk_level == 'High' else 'orange' if student.risk_level == 'Medium' else 'green' }} me-3">
+                        <i class="bi bi-shield-shaded text-{{ 'danger' if student.risk_level == 'High' else 'warning' if student.risk_level == 'Medium' else 'success' }}"></i>
+                    </div>
+                    <div>
+                        <span class="text-muted small text-uppercase">Risk Level</span>
+                        <h3 class="mb-0 fw-bold">{{ student.risk_level or 'Unknown' }}</h3>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Risk Score</span>
+                    <span class="fw-bold">{{ "%.1f"|format(student.risk_score|float if student.risk_score else 0) }}%</span>
+                </div>
+                <div class="progress modern-progress mt-2">
+                    <div class="progress-bar bg-{{ 'danger' if student.risk_level == 'High' else 'warning' if student.risk_level == 'Medium' else 'success' }}" 
+                         style="width: {{ student.risk_score|float if student.risk_score else 0 }}%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-lg-6">
+            <div class="kpi-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="kpi-icon bg-soft-blue me-3">
+                        <i class="bi bi-clock-history text-blue"></i>
+                    </div>
+                    <div>
+                        <span class="text-muted small text-uppercase">Study Hours</span>
+                        <h3 class="mb-0 fw-bold">{{ "%.1f"|format(student.study_hours|float if student.study_hours else 0) }}</h3>
+                    </div>
+                </div>
+                <div class="progress modern-progress">
+                    <div class="progress-bar bg-blue" style="width: {{ (student.study_hours|float if student.study_hours else 0) * 12.5 }}%"></div>
+                </div>
+                <small class="text-muted mt-2 d-block">hours per day</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section with Modern Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="chart-card glass-dark rounded-4 p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="chart-icon bg-soft-red me-3">
+                        <i class="bi bi-graph-up-arrow text-red"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-white mb-1">Risk Trend Analysis</h5>
+                        <p class="text-white-50 mb-0 small">Last 7 days risk score progression</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="riskTrendChart"></canvas>
+                </div>
+                {% if not risk_history %}
+                <div class="alert alert-info bg-soft-blue border-0 mt-3 mb-0">
+                    <i class="bi bi-info-circle me-2"></i>No risk history available yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="chart-card glass-dark rounded-4 p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="chart-icon bg-soft-green me-3">
+                        <i class="bi bi-bar-chart-steps text-green"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-white mb-1">Quiz Performance</h5>
+                        <p class="text-white-50 mb-0 small">Recent quiz scores</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="quizChart"></canvas>
+                </div>
+                {% if not recent_quizzes %}
+                <div class="alert alert-info bg-soft-blue border-0 mt-3 mb-0">
+                    <i class="bi bi-info-circle me-2"></i>No quiz data available.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Details & Recent Activity -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="info-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="info-icon bg-soft-purple me-3">
+                        <i class="bi bi-journal-bookmark-fill text-purple"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Academic Information</h5>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Student ID</span>
+                        <span class="info-value">{{ student.student_id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">{{ student.department or 'Not specified' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Semester</span>
+                        <span class="info-value">{{ student.semester or 'N/A' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Backlogs</span>
+                        <span class="info-value">
+                            <span class="badge-modern bg-{{ 'success' if (student.backlogs|int if student.backlogs else 0) == 0 else 'warning' if (student.backlogs|int if student.backlogs else 0) <= 2 else 'danger' }}">
+                                {{ student.backlogs|int if student.backlogs else 0 }}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="info-card glass-effect rounded-4 p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="info-icon bg-soft-orange me-3">
+                        <i class="bi bi-activity text-orange"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Recent Activity</h5>
+                </div>
+                
+                <h6 class="text-muted mb-3">
+                    <i class="bi bi-pencil-square me-2"></i>Recent Quiz Results
+                </h6>
+                {% if recent_quizzes %}
+                <div class="activity-list mb-4">
+                    {% for quiz in recent_quizzes[:3] %}
+                    <div class="activity-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-semibold">{{ quiz[3] if quiz[3] else 'General' }}</span>
+                                <small class="text-muted d-block">{{ quiz[2][:10] if quiz[2] else 'N/A' }}</small>
+                            </div>
+                            <span class="score-badge bg-{{ 'success' if quiz[4]|float >= 80 else 'info' if quiz[4]|float >= 60 else 'warning' if quiz[4]|float >= 40 else 'danger' }}">
+                                {{ "%.1f"|format(quiz[4]|float) }}%
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted mb-4">No quizzes taken yet.</p>
+                {% endif %}
+                
+                <h6 class="text-muted mb-3">
+                    <i class="bi bi-calendar-check me-2"></i>Recent Meetings
+                </h6>
+                {% if meetings %}
+                <div class="activity-list">
+                    {% for meeting in meetings[:3] %}
+                    <div class="activity-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-semibold">{{ meeting[4] }}</span>
+                                <small class="text-muted d-block">{{ meeting[2] }} at {{ meeting[3] }}</small>
+                            </div>
+                            <span class="status-badge bg-{{ 'success' if meeting[6] == 'Scheduled' else 'primary' if meeting[6] == 'Completed' else 'secondary' }}">
+                                {{ meeting[6] }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No meetings scheduled.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="recommendations-card glass-gradient rounded-4 p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="recommendation-icon bg-soft-light me-3">
+                        <i class="bi bi-lightbulb-fill text-warning"></i>
+                    </div>
+                    <h5 class="text-white mb-0 fw-bold">Personalized Recommendations</h5>
+                </div>
+                <div class="row g-4">
+                    {% if student.risk_level == 'High' %}
+                    <div class="col-md-6">
+                        <div class="recommendation-item bg-danger bg-opacity-25">
+                            <i class="bi bi-exclamation-triangle-fill text-danger me-3"></i>
+                            <span>⚠️ Immediate Attention Required! Schedule a meeting with teachers immediately.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if student.attendance and student.attendance|float < 75 %}
+                    <div class="col-md-6">
+                        <div class="recommendation-item bg-warning bg-opacity-25">
+                            <i class="bi bi-calendar-x-fill text-warning me-3"></i>
+                            <span>Low Attendance: {{ "%.1f"|format(student.attendance|float) }}% - Encourage regular class attendance.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if student.backlogs and student.backlogs|int > 0 %}
+                    <div class="col-md-6">
+                        <div class="recommendation-item bg-warning bg-opacity-25">
+                            <i class="bi bi-exclamation-circle-fill text-warning me-3"></i>
+                            <span>{{ student.backlogs }} Backlog(s) to Clear - Focus on clearing backlogs this semester.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if student.study_hours and student.study_hours|float < 3 %}
+                    <div class="col-md-6">
+                        <div class="recommendation-item bg-info bg-opacity-25">
+                            <i class="bi bi-clock-fill text-info me-3"></i>
+                            <span>Low Study Hours: {{ "%.1f"|format(student.study_hours|float) }} hrs/day - Encourage 4-5 hours of daily study.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if not (student.risk_level == 'High' or (student.attendance and student.attendance|float < 75) or (student.backlogs and student.backlogs|int > 0) or (student.study_hours and student.study_hours|float < 3)) %}
+                    <div class="col-12">
+                        <div class="recommendation-item bg-success bg-opacity-25">
+                            <i class="bi bi-check-circle-fill text-success me-3"></i>
+                            <span>Your child is doing well! Keep supporting their academic journey.</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- No Student Linked - Modern Design -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="no-student-card glass-effect text-center p-5 rounded-5">
+                <div class="empty-state-icon mb-4">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h2 class="display-6 fw-bold mb-3">No Student Linked</h2>
+                <p class="text-muted mb-4">You haven't linked any student to your parent account yet. Enter your child's Student ID to get started.</p>
+                
+                <form method="POST" action="{{ url_for('link_student') }}" class="mt-4">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-transparent border-end-0">
+                                    <i class="bi bi-person-badge"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg border-start-0" 
+                                       name="student_id" placeholder="Enter Student ID (e.g., STU0001)" required>
+                                <button class="btn btn-primary btn-lg px-4" type="submit">
+                                    <i class="bi bi-link-45deg me-2"></i>Link Student
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="help-card mt-5 p-4 rounded-4">
+                    <i class="bi bi-question-circle-fill text-primary me-2"></i>
+                    <span class="text-muted">Don't have a Student ID? Contact your child's teacher or institution.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Monthly Reports Section -->
+{% if student %}
+<div class="container-fluid px-4 mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="reports-card modern-gradient rounded-4 p-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center">
+                        <div class="reports-icon bg-white bg-opacity-25 p-3 rounded-3 me-3">
+                            <i class="bi bi-envelope-paper-fill text-white fs-1"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white mb-1">Monthly Progress Reports</h4>
+                            <p class="text-white-50 mb-0">Last report: {{ last_report_date if last_report_date else 'Not generated' }}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-light btn-lg rounded-3 px-4" onclick="requestReport()">
+                            <i class="bi bi-send me-2"></i>Request Now
+                        </button>
+                        <button class="btn btn-outline-light btn-lg rounded-3 px-4" onclick="viewReportHistory()">
+                            <i class="bi bi-archive me-2"></i>History
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Meeting Modal - Modern Design -->
+<div class="modal fade" id="meetingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-effect border-0">
+            <div class="modal-header bg-gradient-blue border-0">
+                <h5 class="modal-title text-white">
+                    <i class="bi bi-calendar-plus me-2"></i>Schedule Meeting
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="meetingForm" method="POST" action="{{ url_for('schedule_meeting') }}">
+                <div class="modal-body p-4">
+                    <input type="hidden" name="student_id" value="{{ student.id if student else '' }}">
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Meeting Date</label>
+                        <input type="date" class="form-control form-control-lg" name="meeting_date" required 
+                               min="{{ now().strftime('%Y-%m-%d') }}">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Meeting Time</label>
+                        <input type="time" class="form-control form-control-lg" name="meeting_time" required value="10:00">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Agenda</label>
+                        <textarea class="form-control" name="agenda" rows="3" required 
+                                  placeholder="Please describe the reason for this meeting..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Meeting Type</label>
+                        <select class="form-select form-select-lg" name="meeting_type">
+                            <option value="Parent-Teacher Meeting">Parent-Teacher Meeting</option>
+                            <option value="Academic Review">Academic Review</option>
+                            <option value="Counseling">Counseling</option>
+                            <option value="Career Guidance">Career Guidance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary px-4">Schedule Meeting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+{% if student and risk_history %}
+// Risk Trend Chart
+const riskCtx = document.getElementById('riskTrendChart').getContext('2d');
+const riskData = [{% for risk in risk_history %}{{ risk[0] }},{% endfor %}];
+const riskLabels = [{% for risk in risk_history %}'{{ risk[1][:10] }}',{% endfor %}];
+
+new Chart(riskCtx, {
+    type: 'line',
+    data: {
+        labels: riskLabels,
+        datasets: [{
+            label: 'Risk Score',
+            data: riskData,
+            borderColor: '#ff6b6b',
+            backgroundColor: 'rgba(255, 107, 107, 0.1)',
+            borderWidth: 3,
+            pointBackgroundColor: '#ff6b6b',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                titleColor: '#fff',
+                bodyColor: '#fff',
+                borderColor: '#ff6b6b',
+                borderWidth: 2
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#fff'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    color: '#fff'
+                }
+            }
+        }
+    }
+});
+{% endif %}
+
+{% if student and recent_quizzes %}
+// Quiz Chart
+const quizCtx = document.getElementById('quizChart').getContext('2d');
+const quizScores = [{% for quiz in recent_quizzes %}{{ quiz[4] }},{% endfor %}];
+const quizLabels = [{% for quiz in recent_quizzes %}'{{ quiz[3] if quiz[3] else "Quiz" }}',{% endfor %}];
+
+new Chart(quizCtx, {
+    type: 'bar',
+    data: {
+        labels: quizLabels,
+        datasets: [{
+            label: 'Quiz Score',
+            data: quizScores,
+            backgroundColor: 'rgba(78, 205, 196, 0.5)',
+            borderColor: '#4ecdc4',
+            borderWidth: 2,
+            borderRadius: 5,
+            barPercentage: 0.6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                titleColor: '#fff',
+                bodyColor: '#fff',
+                borderColor: '#4ecdc4',
+                borderWidth: 2
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#fff'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    color: '#fff'
+                }
+            }
+        }
+    }
+});
+{% endif %}
+
+// Request Report Function
+function requestReport() {
+    fetch('/parent/request_report', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification('success', '✅ Report request sent! You will receive it via email shortly.');
+        } else {
+            showNotification('error', '❌ Error requesting report. Please try again.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('error', '❌ Error requesting report. Please try again.');
+    });
+}
+
+// Schedule Meeting Function
+function scheduleMeeting() {
+    {% if student %}
+    new bootstrap.Modal(document.getElementById('meetingModal')).show();
+    {% else %}
+    showNotification('warning', 'Please link a student first to schedule a meeting.');
+    {% endif %}
+}
+
+// Download Report Function
+function downloadReport() {
+    {% if student %}
+    window.location.href = "{{ url_for('download_report', student_id=student.id) }}";
+    {% else %}
+    showNotification('warning', 'Please link a student first to download a report.');
+    {% endif %}
+}
+
+// Show Notification
+function showNotification(type, message) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'warning'} alert-dismissible fade show position-fixed top-0 end-0 m-4`;
+    alertDiv.style.zIndex = '9999';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(alertDiv);
+    
+    setTimeout(() => {
+        alertDiv.remove();
+    }, 5000);
+}
+
+// View Report History
+function viewReportHistory() {
+    showNotification('info', 'Report history feature coming soon!');
+}
+
+// Check for high risk alert
+{% if student and student.risk_level == 'High' %}
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        showNotification('danger', '⚠️ HIGH RISK ALERT: Your child needs immediate attention!');
+    }, 1000);
+});
+{% endif %}
+</script>
+
+<style>
+/* Modern Gradient Backgrounds */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-modern {
+    background: linear-gradient(120deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.bg-gradient-orange {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg-gradient-green {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.bg-gradient-purple {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.modern-gradient {
+    background: linear-gradient(120deg, #2b32b2 0%, #1488cc 100%);
+}
+
+/* Glassmorphism Effects */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-gradient {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Modern Cards */
+.modern-header {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* Avatar */
+.avatar-circle {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid rgba(255,255,255,0.3);
+}
+
+.avatar-icon {
+    font-size: 4rem;
+    color: white;
+}
+
+/* Modern Badges */
+.modern-badge {
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.bg-neon-blue {
+    background: linear-gradient(135deg, #00c6fb 0%, #005bea 100%);
+    box-shadow: 0 4px 15px rgba(0, 198, 251, 0.3);
+}
+
+.bg-neon-purple {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    box-shadow: 0 4px 15px rgba(161, 140, 209, 0.3);
+}
+
+.bg-neon-teal {
+    background: linear-gradient(135deg, #4ecdc4 0%, #45b7af 100%);
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.bg-neon-pink {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+}
+
+.modern-tag {
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Action Cards */
+.action-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.action-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.action-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: white;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpi-icon i {
+    font-size: 1.5rem;
+}
+
+/* Progress Bars */
+.modern-progress {
+    height: 8px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.modern-progress .progress-bar {
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+/* Charts */
+.chart-card {
+    min-height: 400px;
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+.chart-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-icon i {
+    font-size: 1.5rem;
+}
+
+/* Info Cards */
+.info-card {
+    background: white;
+    height: 100%;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.info-item {
+    padding: 1rem;
+    background: rgba(0,0,0,0.02);
+    border-radius: 12px;
+}
+
+.info-label {
+    display: block;
+    color: #6c757d;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Activity List */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.activity-item {
+    padding: 1rem;
+    background: rgba(0,0,0,0.02);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+    background: rgba(0,0,0,0.04);
+    transform: translateX(5px);
+}
+
+/* Badges */
+.badge-modern {
+    padding: 0.25rem 1rem;
+    border-radius: 30px;
+    color: white;
+    font-weight: 500;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.score-badge {
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Recommendations */
+.recommendations-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.recommendation-item {
+    padding: 1.2rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.recommendation-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Empty State */
+.empty-state-icon {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.empty-state-icon i {
+    font-size: 4rem;
+    color: white;
+}
+
+.help-card {
+    background: rgba(0,0,0,0.02);
+    border: 1px dashed rgba(0,0,0,0.1);
+}
+
+/* Reports Card */
+.reports-card {
+    background: linear-gradient(120deg, #2b32b2 0%, #1488cc 100%);
+}
+
+.reports-icon {
+    width: 60px;
+    height: 60px;
+}
+
+/* Color Utilities */
+.bg-soft-gold { background: rgba(255, 193, 7, 0.1); }
+.bg-soft-green { background: rgba(40, 167, 69, 0.1); }
+.bg-soft-red { background: rgba(220, 53, 69, 0.1); }
+.bg-soft-orange { background: rgba(253, 126, 20, 0.1); }
+.bg-soft-blue { background: rgba(0, 123, 255, 0.1); }
+.bg-soft-purple { background: rgba(102, 51, 153, 0.1); }
+.bg-soft-light { background: rgba(255, 255, 255, 0.2); }
+
+.text-gold { color: #ffc107; }
+.text-green { color: #28a745; }
+.text-red { color: #dc3545; }
+.text-orange { color: #fd7e14; }
+.text-blue { color: #007bff; }
+.text-purple { color: #663399; }
+
+.bg-gold { background: linear-gradient(135deg, #ffc107, #ffa008); }
+.bg-green { background: linear-gradient(135deg, #28a745, #20c997); }
+.bg-blue { background: linear-gradient(135deg, #007bff, #00bcd4); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modern-header {
+        text-align: center;
+    }
+    
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .avatar-icon {
+        font-size: 3rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-card {
+        min-height: 350px;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+    
+    .action-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .action-card, .kpi-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.action-card:nth-child(2) { animation-delay: 0.1s; }
+.action-card:nth-child(3) { animation-delay: 0.2s; }
+.action-card:nth-child(4) { animation-delay: 0.3s; }
+</style>
+{% endblock %}

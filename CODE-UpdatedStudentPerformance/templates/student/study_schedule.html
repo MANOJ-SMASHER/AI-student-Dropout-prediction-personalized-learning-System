@@ -1,0 +1,240 @@
+<!-- templates/student/study_schedule.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Your Personalized Study Schedule</h2>
+        <p class="text-muted">AI-generated schedule based on your performance and risk level</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-week"></i> Weekly Schedule</h5>
+            </div>
+            <div class="card-body">
+                <!-- Day navigation -->
+                <ul class="nav nav-tabs" id="scheduleTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="monday-tab" data-bs-toggle="tab" data-bs-target="#monday" type="button" role="tab">Monday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tuesday-tab" data-bs-toggle="tab" data-bs-target="#tuesday" type="button" role="tab">Tuesday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="wednesday-tab" data-bs-toggle="tab" data-bs-target="#wednesday" type="button" role="tab">Wednesday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="thursday-tab" data-bs-toggle="tab" data-bs-target="#thursday" type="button" role="tab">Thursday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="friday-tab" data-bs-toggle="tab" data-bs-target="#friday" type="button" role="tab">Friday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="saturday-tab" data-bs-toggle="tab" data-bs-target="#saturday" type="button" role="tab">Saturday</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="sunday-tab" data-bs-toggle="tab" data-bs-target="#sunday" type="button" role="tab">Sunday</button>
+                    </li>
+                </ul>
+                
+                <!-- Schedule content -->
+                <div class="tab-content mt-3" id="scheduleContent">
+                    {% for day in range(7) %}
+                    <div class="tab-pane fade {% if day == 0 %}show active{% endif %}" 
+                         id="{% if day == 0 %}monday{% elif day == 1 %}tuesday{% elif day == 2 %}wednesday{% elif day == 3 %}thursday{% elif day == 4 %}friday{% elif day == 5 %}saturday{% else %}sunday{% endif %}" 
+                         role="tabpanel">
+                        
+                        {% if weekly_schedule[day] %}
+                            <div class="schedule-timeline">
+                                {% for task in weekly_schedule[day] %}
+                                <div class="card mb-2 {% if task[7] %}bg-light{% endif %}">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-2">
+                                                <span class="badge bg-primary">{{ task[4] }} - {{ task[5] }}</span>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6 class="mb-1">{{ task[3] }}</h6>
+                                                <small class="text-muted">{{ task[6] }}</small>
+                                            </div>
+                                            <div class="col-md-3">
+                                                {% if not task[7] %}
+                                                <span class="badge bg-warning">Pending</span>
+                                                {% else %}
+                                                <span class="badge bg-success">Completed</span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-3 text-end">
+                                                {% if not task[7] %}
+                                                <button class="btn btn-sm btn-success" onclick="completeTask({{ task[0] }})">
+                                                    <i class="bi bi-check-circle"></i> Mark Complete
+                                                </button>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> No study tasks scheduled for this day.
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Study Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Take short breaks every 45-50 minutes
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Review your notes within 24 hours of class
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Practice problems for numerical subjects
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Form study groups for difficult topics
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Get at least 7-8 hours of sleep
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Study Analytics</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="studyChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Focus Areas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 id="weakSubjects">Loading...</h3>
+                            <p class="text-muted">Weak Subjects</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 id="recommendedHours">Loading...</h3>
+                            <p class="text-muted">Recommended Daily Hours</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 id="completionRate">Loading...</h3>
+                            <p class="text-muted">Schedule Completion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+function completeTask(taskId) {
+    fetch('/student/complete_task/' + taskId, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+
+// Study analytics chart
+const ctx = document.getElementById('studyChart').getContext('2d');
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Completed', 'Pending'],
+        datasets: [{
+            data: [30, 70], // This should be calculated from actual data
+            backgroundColor: ['#28a745', '#ffc107']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Load focus areas
+document.addEventListener('DOMContentLoaded', function() {
+    // Calculate weak subjects from schedule
+    const weakSubjects = new Set();
+    {% for day in range(7) %}
+        {% for task in weekly_schedule[day] %}
+            weakSubjects.add('{{ task[3] }}');
+        {% endfor %}
+    {% endfor %}
+    
+    document.getElementById('weakSubjects').textContent = weakSubjects.size;
+    document.getElementById('recommendedHours').textContent = '6-8 hours';
+    
+    // Calculate completion rate
+    let total = 0;
+    let completed = 0;
+    {% for day in range(7) %}
+        {% for task in weekly_schedule[day] %}
+            total++;
+            {% if task[7] %}completed++;{% endif %}
+        {% endfor %}
+    {% endfor %}
+    
+    const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+    document.getElementById('completionRate').textContent = rate + '%';
+});
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,651 @@
+<!-- templates/signup.html -->
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Student Performance Monitoring{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center align-items-center min-vh-100 py-4">
+        <div class="col-lg-6 col-md-8">
+            <!-- Animated Signup Card -->
+            <div class="card border-gradient hover-scale" data-aos="fade-up" data-aos-duration="800">
+                <div class="card-body p-4 p-lg-5">
+                    <!-- Header with Icon -->
+                    <div class="text-center mb-4">
+                        <div class="stat-icon mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));">
+                            <i class="bi bi-person-plus" style="font-size: 2.5rem; color: white;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-2">Create Account</h2>
+                        <p class="text-secondary">Join our platform to start monitoring student performance</p>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="progress-steps mb-4">
+                        <div class="d-flex justify-content-between">
+                            <div class="step active" data-step="1">
+                                <div class="step-icon">1</div>
+                                <span class="step-label">Basic Info</span>
+                            </div>
+                            <div class="step" data-step="2">
+                                <div class="step-icon">2</div>
+                                <span class="step-label">Account Details</span>
+                            </div>
+                            <div class="step" data-step="3">
+                                <div class="step-icon">3</div>
+                                <span class="step-label">Role Selection</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <form method="POST" action="{{ url_for('signup') }}" id="signupForm" novalidate>
+                        <!-- Step 1: Basic Info -->
+                        <div class="step-content" data-step="1">
+                            <div class="mb-4">
+                                <label for="name" class="form-label">
+                                    <i class="bi bi-person me-2"></i>Full Name
+                                </label>
+                                <input type="text" 
+                                       class="form-control form-control-lg" 
+                                       id="name" 
+                                       name="name" 
+                                       placeholder="Enter your full name"
+                                       required 
+                                       autocomplete="name"
+                                       value="{{ request.form.name }}">
+                                <div class="invalid-feedback">Please enter your full name.</div>
+                                <small class="text-secondary">Minimum 2 characters</small>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Account Details -->
+                        <div class="step-content" data-step="2" style="display: none;">
+                            <div class="mb-4">
+                                <label for="email" class="form-label">
+                                    <i class="bi bi-envelope me-2"></i>Email Address
+                                </label>
+                                <input type="email" 
+                                       class="form-control form-control-lg" 
+                                       id="email" 
+                                       name="email" 
+                                       placeholder="Enter your email"
+                                       required 
+                                       autocomplete="email"
+                                       value="{{ request.form.email }}">
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                                <small class="text-secondary">We'll never share your email</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" 
+                                           class="form-control form-control-lg" 
+                                           id="password" 
+                                           name="password" 
+                                           placeholder="Create a password"
+                                           required 
+                                           autocomplete="new-password">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">Please enter a password.</div>
+                                
+                                <!-- Password Strength Meter -->
+                                <div class="password-strength mt-2">
+                                    <div class="progress" style="height: 5px;">
+                                        <div class="progress-bar" id="passwordStrength" style="width: 0%;"></div>
+                                    </div>
+                                    <small class="text-secondary" id="passwordStrengthText">Enter password</small>
+                                </div>
+                                
+                                <div class="password-requirements mt-2">
+                                    <small class="d-block text-secondary">
+                                        <i class="bi bi-check-circle" id="req-length"></i> At least 8 characters
+                                    </small>
+                                    <small class="d-block text-secondary">
+                                        <i class="bi bi-check-circle" id="req-number"></i> Contains a number
+                                    </small>
+                                    <small class="d-block text-secondary">
+                                        <i class="bi bi-check-circle" id="req-uppercase"></i> Contains uppercase letter
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Confirm Password
+                                </label>
+                                <input type="password" 
+                                       class="form-control form-control-lg" 
+                                       id="confirm_password" 
+                                       placeholder="Confirm your password"
+                                       required>
+                                <div class="invalid-feedback" id="passwordMatchError">Passwords do not match.</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Role Selection -->
+                        <div class="step-content" data-step="3" style="display: none;">
+                            <div class="mb-4">
+                                <label class="form-label">I am a</label>
+                                
+                                <!-- Role Cards -->
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="role-card" data-role="student" onclick="selectRole('student')">
+                                            <div class="card h-100 text-center p-3">
+                                                <i class="bi bi-person-circle display-4 mb-2"></i>
+                                                <h6>Student</h6>
+                                                <small class="text-secondary">Track your progress</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="role-card" data-role="teacher" onclick="selectRole('teacher')">
+                                            <div class="card h-100 text-center p-3">
+                                                <i class="bi bi-person-badge display-4 mb-2"></i>
+                                                <h6>Teacher</h6>
+                                                <small class="text-secondary">Monitor students</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="role-card" data-role="parent" onclick="selectRole('parent')">
+                                            <div class="card h-100 text-center p-3">
+                                                <i class="bi bi-people display-4 mb-2"></i>
+                                                <h6>Parent</h6>
+                                                <small class="text-secondary">Track your child</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <input type="hidden" id="role" name="role" required>
+                                <div class="invalid-feedback d-block" id="roleError">Please select a role.</div>
+                            </div>
+
+                            <!-- Conditional Fields based on Role -->
+                            <div id="studentFields" class="role-fields" style="display: none;">
+                                <div class="mb-3">
+                                    <label class="form-label">Student ID (Optional)</label>
+                                    <input type="text" class="form-control" name="student_id" placeholder="Enter your student ID">
+                                </div>
+                            </div>
+
+                            <div id="teacherFields" class="role-fields" style="display: none;">
+                                <div class="mb-3">
+                                    <label class="form-label">Department</label>
+                                    <input type="text" class="form-control" name="department" placeholder="Enter your department">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Employee ID</label>
+                                    <input type="text" class="form-control" name="employee_id" placeholder="Enter employee ID">
+                                </div>
+                            </div>
+
+                            <div id="parentFields" class="role-fields" style="display: none;">
+                                <div class="mb-3">
+                                    <label class="form-label">Child's Name</label>
+                                    <input type="text" class="form-control" name="child_name" placeholder="Enter child's name">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Child's Student ID</label>
+                                    <input type="text" class="form-control" name="child_id" placeholder="Enter child's student ID">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" id="prevBtn" onclick="changeStep(-1)" disabled>
+                                <i class="bi bi-arrow-left me-2"></i>Previous
+                            </button>
+                            
+                            <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                                Next<i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                            
+                            <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                                <span class="normal-state">
+                                    <i class="bi bi-check-circle me-2"></i>Create Account
+                                </span>
+                                <span class="loading-state d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                    Creating...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Terms and Conditions -->
+                    <div class="mt-4 text-center">
+                        <small class="text-secondary">
+                            By signing up, you agree to our 
+                            <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> 
+                            and 
+                            <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                        </small>
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-4">
+                        <p class="text-secondary mb-0">
+                            Already have an account? 
+                            <a href="{{ url_for('login') }}" class="text-primary fw-bold text-decoration-none">
+                                Login here <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Benefits Card -->
+                <div class="card-footer bg-transparent border-top-0 p-4">
+                    <div class="row g-3">
+                        <div class="col-4 text-center">
+                            <i class="bi bi-shield-check text-gradient fs-4"></i>
+                            <small class="d-block text-secondary">Secure</small>
+                        </div>
+                        <div class="col-4 text-center">
+                            <i class="bi bi-lightning-charge text-gradient fs-4"></i>
+                            <small class="d-block text-secondary">Fast</small>
+                        </div>
+                        <div class="col-4 text-center">
+                            <i class="bi bi-graph-up text-gradient fs-4"></i>
+                            <small class="d-block text-secondary">Smart</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms of Service</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. Acceptance of Terms</h6>
+                <p class="text-secondary">By accessing and using this platform, you accept and agree to be bound by the terms and conditions of this agreement.</p>
+                
+                <h6>2. User Accounts</h6>
+                <p class="text-secondary">You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account.</p>
+                
+                <h6>3. Privacy</h6>
+                <p class="text-secondary">Your use of the platform is also governed by our Privacy Policy, which is incorporated into these terms by reference.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Data Collection</h6>
+                <p class="text-secondary">We collect information you provide directly to us, such as when you create an account, update your profile, or use our services.</p>
+                
+                <h6>Data Usage</h6>
+                <p class="text-secondary">We use the information we collect to provide, maintain, and improve our services, and to communicate with you.</p>
+                
+                <h6>Data Protection</h6>
+                <p class="text-secondary">We implement appropriate technical and organizational measures to protect your personal information.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Multi-step form
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    function changeStep(direction) {
+        const newStep = currentStep + direction;
+        
+        if (newStep >= 1 && newStep <= totalSteps) {
+            // Validate current step before proceeding
+            if (direction > 0 && !validateStep(currentStep)) {
+                return;
+            }
+            
+            // Hide current step
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).style.display = 'none';
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+            
+            // Show new step
+            currentStep = newStep;
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).style.display = 'block';
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+            
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            
+            if (currentStep === totalSteps) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+    }
+
+    function validateStep(step) {
+        switch(step) {
+            case 1:
+                const name = document.getElementById('name');
+                if (!name.value || name.value.length < 2) {
+                    name.classList.add('is-invalid');
+                    shake(element);
+                    return false;
+                }
+                name.classList.remove('is-invalid');
+                return true;
+                
+            case 2:
+                let valid = true;
+                const email = document.getElementById('email');
+                const password = document.getElementById('password');
+                const confirm = document.getElementById('confirm_password');
+                
+                // Email validation
+                if (!email.value || !isValidEmail(email.value)) {
+                    email.classList.add('is-invalid');
+                    shake(email);
+                    valid = false;
+                } else {
+                    email.classList.remove('is-invalid');
+                }
+                
+                // Password validation
+                if (!password.value || password.value.length < 8) {
+                    password.classList.add('is-invalid');
+                    shake(password);
+                    valid = false;
+                } else {
+                    password.classList.remove('is-invalid');
+                }
+                
+                // Confirm password
+                if (password.value !== confirm.value) {
+                    confirm.classList.add('is-invalid');
+                    document.getElementById('passwordMatchError').style.display = 'block';
+                    shake(confirm);
+                    valid = false;
+                } else {
+                    confirm.classList.remove('is-invalid');
+                    document.getElementById('passwordMatchError').style.display = 'none';
+                }
+                
+                return valid;
+                
+            case 3:
+                const role = document.getElementById('role').value;
+                if (!role) {
+                    document.getElementById('roleError').style.display = 'block';
+                    shake(document.querySelector('.role-card'));
+                    return false;
+                }
+                document.getElementById('roleError').style.display = 'none';
+                return true;
+                
+            default:
+                return true;
+        }
+    }
+
+    // Role selection
+    function selectRole(role) {
+        // Remove active class from all role cards
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.classList.remove('active');
+        });
+        
+        // Add active class to selected role
+        document.querySelector(`.role-card[data-role="${role}"]`).classList.add('active');
+        
+        // Set hidden input
+        document.getElementById('role').value = role;
+        
+        // Hide all role fields
+        document.querySelectorAll('.role-fields').forEach(field => {
+            field.style.display = 'none';
+        });
+        
+        // Show relevant fields
+        document.getElementById(role + 'Fields').style.display = 'block';
+        
+        // Hide error
+        document.getElementById('roleError').style.display = 'none';
+    }
+
+    // Password strength meter
+    document.getElementById('password').addEventListener('input', function() {
+        const password = this.value;
+        const strengthBar = document.getElementById('passwordStrength');
+        const strengthText = document.getElementById('passwordStrengthText');
+        let strength = 0;
+        
+        // Check length
+        if (password.length >= 8) {
+            strength += 25;
+            document.getElementById('req-length').classList.add('text-success');
+            document.getElementById('req-length').classList.remove('text-secondary');
+        } else {
+            document.getElementById('req-length').classList.remove('text-success');
+            document.getElementById('req-length').classList.add('text-secondary');
+        }
+        
+        // Check for number
+        if (/\d/.test(password)) {
+            strength += 25;
+            document.getElementById('req-number').classList.add('text-success');
+            document.getElementById('req-number').classList.remove('text-secondary');
+        } else {
+            document.getElementById('req-number').classList.remove('text-success');
+            document.getElementById('req-number').classList.add('text-secondary');
+        }
+        
+        // Check for uppercase
+        if (/[A-Z]/.test(password)) {
+            strength += 25;
+            document.getElementById('req-uppercase').classList.add('text-success');
+            document.getElementById('req-uppercase').classList.remove('text-secondary');
+        } else {
+            document.getElementById('req-uppercase').classList.remove('text-success');
+            document.getElementById('req-uppercase').classList.add('text-secondary');
+        }
+        
+        // Check for special character (extra)
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+            strength += 25;
+        }
+        
+        // Update strength bar
+        strengthBar.style.width = strength + '%';
+        strengthBar.className = 'progress-bar';
+        
+        if (strength <= 25) {
+            strengthBar.classList.add('bg-danger');
+            strengthText.textContent = 'Weak password';
+        } else if (strength <= 50) {
+            strengthBar.classList.add('bg-warning');
+            strengthText.textContent = 'Fair password';
+        } else if (strength <= 75) {
+            strengthBar.classList.add('bg-info');
+            strengthText.textContent = 'Good password';
+        } else {
+            strengthBar.classList.add('bg-success');
+            strengthText.textContent = 'Strong password';
+        }
+    });
+
+    // Password visibility toggle
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const icon = this.querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+
+    // Confirm password validation
+    document.getElementById('confirm_password').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        const confirm = this.value;
+        
+        if (password !== confirm) {
+            this.classList.add('is-invalid');
+            document.getElementById('passwordMatchError').style.display = 'block';
+        } else {
+            this.classList.remove('is-invalid');
+            document.getElementById('passwordMatchError').style.display = 'none';
+        }
+    });
+
+    // Email validation helper
+    function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Shake animation for invalid fields
+    function shake(element) {
+        element.classList.add('shake');
+        setTimeout(() => {
+            element.classList.remove('shake');
+        }, 500);
+    }
+
+    // Form submission
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        if (!validateStep(currentStep)) {
+            e.preventDefault();
+            return false;
+        }
+        
+        // Show loading state
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.querySelector('.normal-state').classList.add('d-none');
+        submitBtn.querySelector('.loading-state').classList.remove('d-none');
+        submitBtn.disabled = true;
+    });
+
+    // Add shake animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .role-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .role-card.active .card {
+            border: 2px solid var(--accent-blue);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-icon {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+        }
+        
+        .step.active .step-label {
+            color: var(--text-primary);
+        }
+        
+        .step-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .password-requirements small {
+            margin-bottom: 2px;
+        }
+        
+        .password-requirements i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .role-fields {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Auto-fill detection
+    window.addEventListener('load', function() {
+        if (document.getElementById('name').value) {
+            document.getElementById('name').classList.add('is-valid');
+        }
+        if (document.getElementById('email').value) {
+            document.getElementById('email').classList.add('is-valid');
+        }
+    });
+
+    // Debug info
+    console.log('✨ Signup page enhanced with modern UI');
+</script>
+{% endblock %}

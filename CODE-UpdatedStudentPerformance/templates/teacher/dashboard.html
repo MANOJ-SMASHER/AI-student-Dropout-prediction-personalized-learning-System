@@ -1,0 +1,857 @@
+<!-- templates/teacher/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Teacher Dashboard</h2>
+        <p class="text-muted">Welcome, {{ session.name }}!</p>
+        <hr>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Total Students</h6>
+                        <h2 class="mb-0">{{ students|length }}</h2>
+                    </div>
+                    <i class="bi bi-people display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Low Risk</h6>
+                        <h2 class="mb-0">{{ risk_counts.get('Low', 0) }}</h2>
+                    </div>
+                    <i class="bi bi-emoji-smile display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Medium Risk</h6>
+                        <h2 class="mb-0">{{ risk_counts.get('Medium', 0) }}</h2>
+                    </div>
+                    <i class="bi bi-emoji-neutral display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">High Risk</h6>
+                        <h2 class="mb-0">{{ risk_counts.get('High', 0) }}</h2>
+                    </div>
+                    <i class="bi bi-emoji-frown display-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ML Model Initialization Row -->
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="card border-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1"><i class="bi bi-gear"></i> ML Model Status</h5>
+                        <p class="text-muted mb-0">Initialize and train machine learning models for better risk prediction</p>
+                    </div>
+                    <a href="{{ url_for('initialize_models') }}" class="btn btn-info btn-lg">
+                        <i class="bi bi-gear"></i> Initialize ML Models
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Risk Distribution Chart and Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Risk Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="riskChart" style="max-height: 300px;"></canvas>
+                {% if risk_counts.get('Low', 0) == 0 and risk_counts.get('Medium', 0) == 0 and risk_counts.get('High', 0) == 0 %}
+                <p class="text-muted text-center mt-3">No risk data available</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('add_student') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> Add New Student
+                    </a>
+                    <a href="{{ url_for('recalculate_all_risk') }}" class="btn btn-warning btn-lg" onclick="return confirm('This will recalculate risk scores for all students. Continue?')">
+                        <i class="bi bi-arrow-repeat"></i> Recalculate Risk Scores
+                    </a>
+                    <a href="{{ url_for('initialize_models') }}" class="btn btn-info btn-lg">
+                        <i class="bi bi-gear"></i> Initialize ML Models
+                    </a>
+                    <button class="btn btn-success btn-lg" onclick="showScheduleMeetingModal()">
+                        <i class="bi bi-calendar-plus"></i> Schedule Meeting
+                    </button>
+                    <button class="btn btn-info btn-lg" onclick="generateReport()">
+                        <i class="bi bi-file-text"></i> Generate Reports
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="exportToCSV('studentsTable', 'students_list.csv')">
+                        <i class="bi bi-download"></i> Export to CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Section -->
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-select" id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Chemical">Chemical</option>
+                            <option value="Biotechnology">Biotechnology</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="riskFilter">
+                            <option value="">All Risk Levels</option>
+                            <option value="Low">Low Risk</option>
+                            <option value="Medium">Medium Risk</option>
+                            <option value="High">High Risk</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="semesterFilter">
+                            <option value="">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" placeholder="Search students..." id="searchInput">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Students List -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-list"></i> Students List ({{ students|length }} total)</h5>
+                <span class="badge bg-light text-dark" id="filteredCount">Showing all</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>CGPA</th>
+                                <th>Attendance</th>
+                                <th>Risk Score</th>
+                                <th>Risk Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr data-department="{{ student[10] if student[10] else '' }}" 
+                                data-risk="{{ student[31] if student[31] else 'Low' }}"
+                                data-semester="{{ student[11] if student[11] else '1' }}">
+                                <td>
+                                    {{ student[2] }}<br>
+                                    <small class="text-muted">ID: {{ student[0] }}</small>
+                                </td>
+                                <td>{{ student[10] if student[10] else 'Not specified' }}</td>
+                                <td>{{ student[11] if student[11] else '1' }}</td>
+                                <td>
+                                    {% if student[13] %}
+                                        {{ "%.2f"|format(student[13]) }}
+                                    {% else %}
+                                        7.00
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if student[12] %}
+                                        {{ "%.1f"|format(student[12]) }}%
+                                    {% else %}
+                                        75.0%
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if student[30] %}
+                                        {{ "%.1f"|format(student[30]) }}%
+                                    {% else %}
+                                        0.0%
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge {% if student[31] == 'High' %}bg-danger{% elif student[31] == 'Medium' %}bg-warning{% else %}bg-success{% endif %}">
+                                        {{ student[31] if student[31] else 'Low' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ url_for('view_student', student_id=student[0]) }}" class="btn btn-sm btn-info" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <button class="btn btn-sm btn-primary" onclick="scheduleMeetingWithStudent({{ student[0] }}, '{{ student[2] }}')" title="Schedule Meeting">
+                                            <i class="bi bi-calendar-plus"></i>
+                                        </button>
+                                        <a href="{{ url_for('download_report', student_id=student[0]) }}" class="btn btn-sm btn-secondary" title="Download Report">
+                                            <i class="bi bi-download"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if not students %}
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> No students found. Click "Add New Student" to get started.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Meeting Modal -->
+<div class="modal fade" id="meetingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-calendar-plus"></i> Schedule Meeting</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="meetingForm" method="POST" action="{{ url_for('schedule_meeting') }}">
+                <div class="modal-body">
+                    <input type="hidden" name="student_id" id="meeting_student_id">
+                    
+                    <div class="mb-3">
+                        <label for="student_name_display" class="form-label">Student</label>
+                        <input type="text" class="form-control" id="student_name_display" readonly>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="meeting_date" class="form-label">Meeting Date</label>
+                        <input type="date" class="form-control" id="meeting_date" name="meeting_date" required 
+                               min="{{ now().strftime('%Y-%m-%d') }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="meeting_time" class="form-label">Meeting Time</label>
+                        <input type="time" class="form-control" id="meeting_time" name="meeting_time" required 
+                               value="10:00">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="agenda" class="form-label">Agenda</label>
+                        <textarea class="form-control" id="agenda" name="agenda" rows="3" required 
+                                  placeholder="Enter meeting agenda..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="meeting_type" class="form-label">Meeting Type</label>
+                        <select class="form-select" id="meeting_type" name="meeting_type">
+                            <option value="Academic Review">Academic Review</option>
+                            <option value="Counseling">Counseling</option>
+                            <option value="Performance Discussion">Performance Discussion</option>
+                            <option value="Career Guidance">Career Guidance</option>
+                            <option value="Parent Meeting">Parent Meeting</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Meeting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Meetings -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Recent Meetings</h5>
+                <span class="badge bg-light text-dark">{{ meetings|length }} scheduled</span>
+            </div>
+            <div class="card-body">
+                {% if meetings %}
+                <div class="list-group">
+                    {% for meeting in meetings %}
+                    <div class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">
+                                    <i class="bi bi-person-circle"></i> 
+                                    Meeting with <strong>{{ meeting[5] }}</strong>
+                                </h6>
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar"></i> {{ meeting[2] }} 
+                                    <i class="bi bi-clock ms-2"></i> {{ meeting[3] }}
+                                </small>
+                                <p class="mb-0 mt-1">
+                                    <span class="badge bg-secondary">{{ meeting[7] if meeting|length > 7 else 'Academic Review' }}</span>
+                                    <small class="text-muted ms-2">{{ meeting[4] }}</small>
+                                </p>
+                            </div>
+                            <div>
+                                <span class="badge {% if meeting[6] == 'Scheduled' %}bg-success{% elif meeting[6] == 'Completed' %}bg-primary{% else %}bg-secondary{% endif %}">
+                                    {{ meeting[6] }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center mb-0">
+                    <i class="bi bi-info-circle"></i> No meetings scheduled yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="text-muted">Average CGPA</h6>
+                <h3>
+                    {% set total_cgpa = 0 %}
+                    {% set count = 0 %}
+                    {% for student in students %}
+                        {% if student[13] %}
+                            {% set total_cgpa = total_cgpa + student[13] %}
+                            {% set count = count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ "%.2f"|format(total_cgpa/count if count > 0 else 0) }}
+                </h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="text-muted">Average Attendance</h6>
+                <h3>
+                    {% set total_att = 0 %}
+                    {% set count = 0 %}
+                    {% for student in students %}
+                        {% if student[12] %}
+                            {% set total_att = total_att + student[12] %}
+                            {% set count = count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ "%.1f"|format(total_att/count if count > 0 else 0) }}%
+                </h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="text-muted">Students with Backlogs</h6>
+                <h3>
+                    {% set backlog_count = 0 %}
+                    {% for student in students %}
+                        {% if student[14] and student[14] > 0 %}
+                            {% set backlog_count = backlog_count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ backlog_count }}
+                </h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="text-muted">Scholarship Students</h6>
+                <h3>
+                    {% set scholar_count = 0 %}
+                    {% for student in students %}
+                        {% if student[18] == 'Yes' %}
+                            {% set scholar_count = scholar_count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ scholar_count }}
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Set default date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('meeting_date').min = today;
+    
+    // Initialize risk chart
+    initRiskChart();
+});
+
+// Risk Distribution Chart
+function initRiskChart() {
+    const ctx = document.getElementById('riskChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+            datasets: [{
+                data: [
+                    {{ risk_counts.get('Low', 0) }},
+                    {{ risk_counts.get('Medium', 0) }},
+                    {{ risk_counts.get('High', 0) }}
+                ],
+                backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        font: {
+                            size: 12
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.raw || 0;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                            return `${label}: ${value} students (${percentage}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Filter functionality
+function filterTable() {
+    const department = document.getElementById('departmentFilter').value.toLowerCase();
+    const risk = document.getElementById('riskFilter').value;
+    const semester = document.getElementById('semesterFilter').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    
+    const rows = document.querySelectorAll('#studentsTable tbody tr');
+    let visibleCount = 0;
+    
+    rows.forEach(row => {
+        const dept = row.getAttribute('data-department')?.toLowerCase() || '';
+        const riskLevel = row.getAttribute('data-risk') || '';
+        const sem = row.getAttribute('data-semester') || '';
+        const text = row.textContent.toLowerCase();
+        
+        const deptMatch = !department || dept.includes(department);
+        const riskMatch = !risk || riskLevel === risk;
+        const semMatch = !semester || sem === semester;
+        const searchMatch = !search || text.includes(search);
+        
+        if (deptMatch && riskMatch && semMatch && searchMatch) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    const totalRows = {{ students|length }};
+    document.getElementById('filteredCount').textContent = `Showing ${visibleCount} of ${totalRows} students`;
+    
+    // Show/hide no results message
+    let noResultsRow = document.getElementById('noResultsRow');
+    if (visibleCount === 0 && totalRows > 0) {
+        if (!noResultsRow) {
+            noResultsRow = document.createElement('tr');
+            noResultsRow.id = 'noResultsRow';
+            noResultsRow.innerHTML = '<td colspan="8" class="text-center text-muted py-4">No students match your filters</td>';
+            document.querySelector('#studentsTable tbody').appendChild(noResultsRow);
+        }
+    } else if (noResultsRow) {
+        noResultsRow.remove();
+    }
+}
+
+// Add event listeners for filters
+document.getElementById('departmentFilter').addEventListener('change', filterTable);
+document.getElementById('riskFilter').addEventListener('change', filterTable);
+document.getElementById('semesterFilter').addEventListener('change', filterTable);
+document.getElementById('searchInput').addEventListener('keyup', debounce(filterTable, 300));
+
+// Schedule meeting function for specific student
+function scheduleMeetingWithStudent(studentId, studentName) {
+    document.getElementById('meeting_student_id').value = studentId;
+    document.getElementById('student_name_display').value = studentName;
+    
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('meeting_date').value = tomorrow.toISOString().split('T')[0];
+    
+    new bootstrap.Modal(document.getElementById('meetingModal')).show();
+}
+
+// Global schedule meeting function
+function showScheduleMeetingModal() {
+    // Fetch students list and populate dropdown
+    fetch('/api/students/list')
+        .then(response => response.json())
+        .then(students => {
+            const modal = document.getElementById('meetingModal');
+            const studentField = document.getElementById('student_name_display');
+            
+            // Create select dropdown
+            let selectHTML = '<select class="form-select" id="global_student_select" required>';
+            selectHTML += '<option value="">Select a student...</option>';
+            students.forEach(s => {
+                selectHTML += `<option value="${s.id}">${s.name} (${s.student_id})</option>`;
+            });
+            selectHTML += '</select>';
+            
+            // Replace the readonly input with select
+            studentField.outerHTML = selectHTML;
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('meeting_date').value = tomorrow.toISOString().split('T')[0];
+            
+            // Update form submission
+            const form = document.getElementById('meetingForm');
+            const originalSubmit = form.onsubmit;
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                const select = document.getElementById('global_student_select');
+                if (!select.value) {
+                    alert('Please select a student');
+                    return false;
+                }
+                document.getElementById('meeting_student_id').value = select.value;
+                this.submit();
+            };
+            
+            new bootstrap.Modal(modal).show();
+        })
+        .catch(error => {
+            console.error('Error fetching students:', error);
+            alert('Could not load students list. Please try again.');
+        });
+}
+
+// Generate report function
+function generateReport() {
+    const reportType = prompt('Enter report type (summary/detailed):', 'summary');
+    if (reportType) {
+        window.location.href = "{{ url_for('generate_report') }}?type=" + reportType;
+    }
+}
+
+// Export to CSV function
+function exportToCSV(tableId, filename) {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    
+    const rows = table.querySelectorAll('tr');
+    const csv = [];
+    
+    // Get headers
+    const headers = [];
+    table.querySelectorAll('thead th').forEach(th => {
+        headers.push(th.textContent.trim());
+    });
+    csv.push(headers.join(','));
+    
+    // Get data rows
+    rows.forEach(row => {
+        if (row.parentElement.tagName === 'TBODY' && row.style.display !== 'none') {
+            const cols = row.querySelectorAll('td');
+            if (cols.length > 0) {
+                const rowData = [];
+                // Skip the last column (actions) for CSV
+                for (let i = 0; i < cols.length - 1; i++) {
+                    let cellData = cols[i].textContent.trim().replace(/,/g, ';'); // Replace commas to avoid CSV issues
+                    // Clean up the data (remove extra spaces, newlines)
+                    cellData = cellData.replace(/\s+/g, ' ').trim();
+                    rowData.push(cellData);
+                }
+                csv.push(rowData.join(','));
+            }
+        }
+    });
+    
+    const csvContent = csv.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || 'export.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Debounce function for search
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Auto-refresh data every 60 seconds (optional)
+let autoRefresh = false;
+function toggleAutoRefresh() {
+    autoRefresh = !autoRefresh;
+    alert(autoRefresh ? 'Auto-refresh enabled' : 'Auto-refresh disabled');
+}
+
+// Sort table function
+function sortTable(columnIndex) {
+    const table = document.getElementById('studentsTable');
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr:not(#noResultsRow)'));
+    
+    const isAscending = table.querySelector(`th:nth-child(${columnIndex + 1})`).classList.toggle('asc');
+    
+    rows.sort((a, b) => {
+        const aVal = a.querySelectorAll('td')[columnIndex].textContent.trim();
+        const bVal = b.querySelectorAll('td')[columnIndex].textContent.trim();
+        
+        // Try numeric comparison
+        const aNum = parseFloat(aVal);
+        const bNum = parseFloat(bVal);
+        
+        if (!isNaN(aNum) && !isNaN(bNum)) {
+            return isAscending ? aNum - bNum : bNum - aNum;
+        }
+        
+        // String comparison
+        return isAscending ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+    });
+    
+    // Reorder rows
+    rows.forEach(row => tbody.appendChild(row));
+}
+
+// Add sort indicators to table headers
+document.addEventListener('DOMContentLoaded', function() {
+    const headers = document.querySelectorAll('#studentsTable thead th');
+    headers.forEach((header, index) => {
+        if (index < headers.length - 1) { // Don't sort actions column
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', () => sortTable(index));
+            header.setAttribute('title', 'Click to sort');
+        }
+    });
+});
+</script>
+
+<style>
+/* Additional styles for the dashboard */
+.card {
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+.table th {
+    cursor: pointer;
+    position: relative;
+    padding-right: 20px !important;
+}
+
+.table th.asc::after {
+    content: ' ▲';
+    position: absolute;
+    right: 5px;
+    font-size: 0.8em;
+}
+
+.table th.desc::after {
+    content: ' ▼';
+    position: absolute;
+    right: 5px;
+    font-size: 0.8em;
+}
+
+.badge {
+    font-size: 0.9em;
+    padding: 0.5em 0.8em;
+}
+
+.btn-group {
+    gap: 5px;
+}
+
+.btn-group .btn {
+    border-radius: 4px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .table {
+        font-size: 0.85em;
+    }
+    
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .card-header h5 {
+        font-size: 1rem;
+    }
+}
+
+/* Filter section styles */
+#departmentFilter, #riskFilter, #semesterFilter, #searchInput {
+    border-radius: 20px;
+    padding: 8px 15px;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Meeting modal styles */
+#meetingModal .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Animation for risk badges */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.badge.bg-danger {
+    animation: pulse 2s infinite;
+}
+
+/* Custom scrollbar */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+</style>
+{% endblock %}

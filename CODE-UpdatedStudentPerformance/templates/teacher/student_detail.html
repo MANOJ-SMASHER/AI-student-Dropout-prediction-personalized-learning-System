@@ -1,0 +1,348 @@
+<!-- templates/teacher/student_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2>Student Details: {{ student[3] }}</h2>
+            <div>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <button class="btn btn-primary" onclick="scheduleMeeting({{ student[0] }})">
+                    <i class="bi bi-calendar-plus"></i> Schedule Meeting
+                </button>
+            </div>
+        </div>
+        <hr>
+    </div>
+</div>
+
+<!-- Student Info Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Risk Level</h6>
+                <h3 class="{% if student[32] == 'Low' %}text-success{% elif student[32] == 'Medium' %}text-warning{% else %}text-danger{% endif %}">
+                    {{ student[32] }}
+                </h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">CGPA</h6>
+                <h3>{{ "%.2f"|format(student[13] or 0) }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Attendance</h6>
+                <h3>{{ "%.1f"|format(student[12] or 0) }}%</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Backlogs</h6>
+                <h3>{{ student[15] or 0 }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Information -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <th>Student ID:</th>
+                        <td>{{ student[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Name:</th>
+                        <td>{{ student[3] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Age:</th>
+                        <td>{{ student[4] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Gender:</th>
+                        <td>{{ student[5] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Category:</th>
+                        <td>{{ student[6] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Hometown:</th>
+                        <td>{{ student[9] or 'Not specified' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Academic Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <th>Department:</th>
+                        <td>{{ student[10] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Semester:</th>
+                        <td>{{ student[11] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Admission Type:</th>
+                        <td>{{ student[7] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Internal Marks:</th>
+                        <td>{{ "%.2f"|format(student[14] or 0) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Previous Score:</th>
+                        <td>{{ "%.2f"|format(student[16] or 0) }}%</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Socio-economic Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <th>Family Income:</th>
+                        <td>₹{{ "%.2f"|format(student[17] or 0) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Parent Education:</th>
+                        <td>{{ student[18] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Scholarship:</th>
+                        <td>{{ student[19] or 'No' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Part-time Job:</th>
+                        <td>{{ student[20] or 'No' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Internet Access:</th>
+                        <td>{{ student[21] or 'Not specified' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Behavioral Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <th>Study Hours/Day:</th>
+                        <td>{{ "%.1f"|format(student[22] or 0) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Extracurricular:</th>
+                        <td>{{ student[23] or 'No' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Library Usage:</th>
+                        <td>{{ student[24] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Class Participation:</th>
+                        <td>{{ student[25] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Counseling Sessions:</th>
+                        <td>{{ student[26] or 0 }}</td>
+                    </tr>
+                    <tr>
+                        <th>Stress Level:</th>
+                        <td>{{ student[27] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Motivation Level:</th>
+                        <td>{{ student[28] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Peer Support:</th>
+                        <td>{{ student[29] or 'Not specified' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Mental Health Support:</th>
+                        <td>{{ student[30] or 'No' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quiz Performance -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Quiz Performance History</h5>
+            </div>
+            <div class="card-body">
+                {% if quizzes %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Score</th>
+                                <th>Difficulty</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for quiz in quizzes %}
+                            <tr>
+                                <td>{{ quiz[3] }}</td>
+                                <td>{{ quiz[2] }}</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar {% if quiz[4] >= 70 %}bg-success{% elif quiz[4] >= 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                             style="width: {{ quiz[4] }}%">
+                                            {{ "%.1f"|format(quiz[4]) }}%
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ quiz[5] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No quiz records found</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Risk History Chart -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Risk History Trend</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="riskHistoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Meeting Modal -->
+<div class="modal fade" id="meetingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Schedule Meeting with {{ student[3] }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="meetingForm" method="POST" action="{{ url_for('schedule_meeting') }}">
+                <div class="modal-body">
+                    <input type="hidden" name="student_id" value="{{ student[0] }}">
+                    
+                    <div class="mb-3">
+                        <label for="meeting_date" class="form-label">Meeting Date</label>
+                        <input type="date" class="form-control" id="meeting_date" name="meeting_date" required 
+                               min="{{ now().strftime('%Y-%m-%d') }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="meeting_time" class="form-label">Meeting Time</label>
+                        <input type="time" class="form-control" id="meeting_time" name="meeting_time" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="agenda" class="form-label">Agenda</label>
+                        <textarea class="form-control" id="agenda" name="agenda" rows="3" required 
+                                  placeholder="Enter meeting agenda..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+// Risk History Chart
+const ctx = document.getElementById('riskHistoryChart').getContext('2d');
+const riskData = [{% for risk in risk_history %}{{ risk[0] }},{% endfor %}];
+const riskDates = [{% for risk in risk_history %}'{{ risk[1] }}',{% endfor %}];
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: riskDates,
+        datasets: [{
+            label: 'Risk Score',
+            data: riskData,
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.1)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Risk Score (%)'
+                }
+            }
+        }
+    }
+});
+
+function scheduleMeeting(studentId) {
+    new bootstrap.Modal(document.getElementById('meetingModal')).show();
+}
+</script>
+{% endblock %}
+{% endblock %}
